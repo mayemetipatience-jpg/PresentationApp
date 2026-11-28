@@ -9,23 +9,23 @@
         MinHeight="650"
         MinWidth="1000"
         WindowStartupLocation="CenterScreen"
-        Background="#F3F5F2">
+        Background="#F5F2F8">
 
 	<Window.Resources>
 
-		<SolidColorBrush x:Key="OceanPrimary" Color="#123B46"/>
-		<SolidColorBrush x:Key="OceanAccent" Color="#20B5A5"/>
-		<SolidColorBrush x:Key="OceanLight" Color="#E5F4F1"/>
-		<SolidColorBrush x:Key="OceanBackground" Color="#F3F5F2"/>
-		<SolidColorBrush x:Key="OceanBorder" Color="#DCE4E2"/>
-		<SolidColorBrush x:Key="OceanText" Color="#123B46"/>
-		<SolidColorBrush x:Key="OceanMuted" Color="#668087"/>
+		<SolidColorBrush x:Key="OceanPrimary" Color="#3A1F63"/>
+		<SolidColorBrush x:Key="OceanAccent" Color="#6B3FA0"/>
+		<SolidColorBrush x:Key="OceanLight" Color="#EFE8F8"/>
+		<SolidColorBrush x:Key="OceanBackground" Color="#F5F2F8"/>
+		<SolidColorBrush x:Key="OceanBorder" Color="#E3DDEB"/>
+		<SolidColorBrush x:Key="OceanText" Color="#3A1F63"/>
+		<SolidColorBrush x:Key="OceanMuted" Color="#7A6C8F"/>
 		<SolidColorBrush x:Key="OceanCopper" Color="#E8A46B"/>
 
 		<Style TargetType="{x:Type Button}">
 			<Setter Property="Background" Value="#FFFFFF"/>
-			<Setter Property="Foreground" Value="#123B46"/>
-			<Setter Property="BorderBrush" Value="#DCE4E2"/>
+			<Setter Property="Foreground" Value="#3A1F63"/>
+			<Setter Property="BorderBrush" Value="#E3DDEB"/>
 			<Setter Property="BorderThickness" Value="1"/>
 			<Setter Property="Padding" Value="12,7"/>
 			<Setter Property="Margin" Value="3"/>
@@ -34,8 +34,8 @@
 			<Setter Property="FontSize" Value="12"/>
 			<Style.Triggers>
 				<Trigger Property="IsMouseOver" Value="True">
-					<Setter Property="Background" Value="#E5F4F1"/>
-					<Setter Property="BorderBrush" Value="#20B5A5"/>
+					<Setter Property="Background" Value="#EFE8F8"/>
+					<Setter Property="BorderBrush" Value="#6B3FA0"/>
 				</Trigger>
 				<Trigger Property="IsPressed" Value="True">
 					<Setter Property="Background" Value="#CDEAE4"/>
@@ -48,7 +48,7 @@
 
 		<Style x:Key="GroupTitle" TargetType="{x:Type TextBlock}">
 			<Setter Property="FontSize" Value="11"/>
-			<Setter Property="Foreground" Value="#668087"/>
+			<Setter Property="Foreground" Value="#7A6C8F"/>
 			<Setter Property="HorizontalAlignment" Value="Center"/>
 			<Setter Property="Margin" Value="2,6,2,2"/>
 		</Style>
@@ -56,15 +56,15 @@
 		<Style x:Key="RibbonGroup" TargetType="{x:Type GroupBox}">
 			<Setter Property="Margin" Value="5,3"/>
 			<Setter Property="Padding" Value="8,5"/>
-			<Setter Property="BorderBrush" Value="#DCE4E2"/>
+			<Setter Property="BorderBrush" Value="#E3DDEB"/>
 			<Setter Property="BorderThickness" Value="1"/>
 			<Setter Property="Background" Value="#FFFFFF"/>
-			<Setter Property="Foreground" Value="#123B46"/>
+			<Setter Property="Foreground" Value="#3A1F63"/>
 			<Setter Property="FontSize" Value="11"/>
 		</Style>
 
 		<Style TargetType="{x:Type TabItem}">
-			<Setter Property="Foreground" Value="#45636A"/>
+			<Setter Property="Foreground" Value="#5B4A78"/>
 			<Setter Property="Background" Value="#FFFFFF"/>
 			<Setter Property="Padding" Value="17,9"/>
 			<Setter Property="Margin" Value="2,0"/>
@@ -72,12 +72,12 @@
 			<Setter Property="BorderThickness" Value="0"/>
 			<Style.Triggers>
 				<Trigger Property="IsSelected" Value="True">
-					<Setter Property="Foreground" Value="#123B46"/>
-					<Setter Property="Background" Value="#E5F4F1"/>
+					<Setter Property="Foreground" Value="#3A1F63"/>
+					<Setter Property="Background" Value="#EFE8F8"/>
 					<Setter Property="FontWeight" Value="Bold"/>
 				</Trigger>
 				<Trigger Property="IsMouseOver" Value="True">
-					<Setter Property="Foreground" Value="#20B5A5"/>
+					<Setter Property="Foreground" Value="#6B3FA0"/>
 				</Trigger>
 			</Style.Triggers>
 		</Style>
@@ -253,7 +253,7 @@
 					<TextBlock Text="{Binding Title}"
                                FontSize="9"
                                FontWeight="Bold"
-                               Foreground="#123B46"
+                               Foreground="#3A1F63"
                                HorizontalAlignment="Center"
                                TextTrimming="CharacterEllipsis"/>
 
@@ -279,7 +279,7 @@
 		</Grid.RowDefinitions>
 
 		<!-- BARRE SUPERIEURE -->
-		<Border Grid.Row="0" Background="#123B46">
+		<Border Grid.Row="0" Background="#3A1F63">
 			<Grid Margin="12,0">
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="Auto"/>
@@ -288,7 +288,7 @@
 				</Grid.ColumnDefinitions>
 
 				<Border Width="30" Height="30"
-                        Background="#20B5A5"
+                        Background="#6B3FA0"
                         CornerRadius="7"
                         VerticalAlignment="Center"
                         Margin="3,0,12,0">
@@ -309,7 +309,7 @@
 
 				<Button Grid.Column="2"
                         Content="Partager"
-                        Background="#20B5A5"
+                        Background="#6B3FA0"
                         Foreground="White"
                         BorderThickness="0"
                         FontWeight="SemiBold"/>
@@ -330,7 +330,7 @@
 						<TextBlock Text="Gestion de la présentation"
                                    FontSize="16"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="5,5,5,15"/>
 						<WrapPanel>
 							<Button Content="Ouvrir"
@@ -339,7 +339,7 @@
                                     Click="BoutonFichier_Click"/>
 							<TextBlock Text="Accéder aux opérations sur les fichiers."
                                        VerticalAlignment="Center"
-                                       Foreground="#668087"
+                                       Foreground="#7A6C8F"
                                        Margin="15,5"/>
 						</WrapPanel>
 					</StackPanel>
@@ -523,7 +523,7 @@
                                   Width="150">
 							<Button Content="Zone de texte"
                                     Height="55"
-                                    Background="#E5F4F1"
+                                    Background="#EFE8F8"
                                     FontWeight="SemiBold"
                                     Click="BtnTexte_Click"/>
 						</GroupBox>
@@ -533,7 +533,7 @@
                                   Width="240">
 							<StackPanel>
 								<TextBlock Text="Choisir une forme"
-                                           Foreground="#668087"
+                                           Foreground="#7A6C8F"
                                            Margin="3,2"/>
 								<ComboBox x:Name="cmbFormes"
                                           Width="210"
@@ -581,7 +581,7 @@
 
 									<StackPanel Grid.Column="0" Margin="4">
 										<TextBlock Text="Nombre de lignes"
-                                                   Foreground="#668087"
+                                                   Foreground="#7A6C8F"
                                                    Margin="2,2,2,5"/>
 										<ComboBox x:Name="cmbLignesTableau"
                                                   Height="32"
@@ -612,7 +612,7 @@
 
 									<StackPanel Grid.Column="1" Margin="4">
 										<TextBlock Text="Nombre de colonnes"
-                                                   Foreground="#668087"
+                                                   Foreground="#7A6C8F"
                                                    Margin="2,2,2,5"/>
 										<ComboBox x:Name="cmbColonnesTableau"
                                                   Height="32"
@@ -645,7 +645,7 @@
 								<Button Content="Insérer un tableau"
                                         Height="38"
                                         Margin="5,8,5,2"
-                                        Background="#20B5A5"
+                                        Background="#6B3FA0"
                                         Foreground="White"
                                         FontWeight="SemiBold"
                                         BorderThickness="0"
@@ -691,7 +691,7 @@
                                   Width="160">
 							<Button Content="Insérer un graphique"
                                     Height="55"
-                                    Background="#E5F4F1"
+                                    Background="#EFE8F8"
                                     FontWeight="SemiBold"
                                     Click="BtnGraphique_Click"/>
 						</GroupBox>
@@ -711,7 +711,7 @@
                                   Width="300">
 							<StackPanel>
 								<TextBlock Text="Choisir un thème"
-                                           Foreground="#668087"
+                                           Foreground="#7A6C8F"
                                            Margin="3,2,3,5"/>
 								<ComboBox x:Name="cmbThemes"
                                           Width="250"
@@ -748,12 +748,12 @@
 						<TextBlock Text="TRANSITIONS DE DIAPOSITIVE"
                                    FontSize="18"
                                    FontWeight="Bold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,15"/>
 
 						<TextBlock Text="Effet de transition"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,5"/>
 
 						<ComboBox x:Name="cmbTransitions"
@@ -773,7 +773,7 @@
 
 						<TextBlock Text="Durée de la transition"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,5"/>
 
 						<Slider x:Name="sliderDureeTransition"
@@ -786,12 +786,12 @@
 						<TextBlock x:Name="txtDureeTransition"
                                    Text="500 ms"
                                    HorizontalAlignment="Right"
-                                   Foreground="#668087"
+                                   Foreground="#7A6C8F"
                                    Margin="0,0,0,15"/>
 
 						<TextBlock Text="Direction"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,5"/>
 
 						<ComboBox x:Name="cmbDirectionTransition"
@@ -809,12 +809,12 @@
 						<TextBlock Text="Application"
                                    FontSize="15"
                                    FontWeight="Bold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,5,0,10"/>
 
 						<TextBlock Text="Sélectionnez un effet, sa durée et sa direction. Ces paramètres concernent la diapositive actuelle."
                                    TextWrapping="Wrap"
-                                   Foreground="#668087"/>
+                                   Foreground="#7A6C8F"/>
 
 					</StackPanel>
 				</ScrollViewer>
@@ -828,12 +828,12 @@
 						<TextBlock Text="ANIMATIONS DES ÉLÉMENTS"
                                    FontSize="18"
                                    FontWeight="Bold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,15"/>
 
 						<TextBlock Text="Type d'animation"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,5"/>
 
 						<ComboBox x:Name="cmbAnimations"
@@ -853,7 +853,7 @@
 
 						<TextBlock Text="Durée de l'animation"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,5"/>
 
 						<Slider x:Name="sliderDureeAnimation"
@@ -865,12 +865,12 @@
 						<TextBlock x:Name="txtDureeAnimation"
                                    Text="1000 ms"
                                    HorizontalAlignment="Right"
-                                   Foreground="#668087"
+                                   Foreground="#7A6C8F"
                                    Margin="0,0,0,15"/>
 
 						<TextBlock Text="Délai avant démarrage (ms)"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,5"/>
 
 						<TextBox x:Name="txtDelaiAnimation"
@@ -880,7 +880,7 @@
 
 						<TextBlock Text="Direction"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,5"/>
 
 						<ComboBox x:Name="cmbDirectionAnimation"
@@ -895,7 +895,7 @@
 
 						<TextBlock Text="Nombre de répétitions"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,0,0,5"/>
 
 						<ComboBox x:Name="cmbRepetitionsAnimation"
@@ -914,12 +914,12 @@
 						<TextBlock Text="Application"
                                    FontSize="15"
                                    FontWeight="Bold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,5,0,10"/>
 
 						<TextBlock Text="Sélectionnez un élément sur la diapositive pour définir son animation."
                                    TextWrapping="Wrap"
-                                   Foreground="#668087"/>
+                                   Foreground="#7A6C8F"/>
 
 					</StackPanel>
 				</ScrollViewer>
@@ -941,7 +941,7 @@
                                         Width="175"
                                         Height="65"
                                         Margin="5"
-                                        Background="#20B5A5"
+                                        Background="#6B3FA0"
                                         Foreground="White"
                                         FontWeight="SemiBold"
                                         BorderThickness="0"
@@ -961,13 +961,13 @@
                                         VerticalAlignment="Center">
 								<TextBlock Text="→  Espace / Entrée : Suivante"
                                            Margin="2,3"
-                                           Foreground="#45636A"/>
+                                           Foreground="#5B4A78"/>
 								<TextBlock Text="←  Retour arrière : Précédente"
                                            Margin="2,3"
-                                           Foreground="#45636A"/>
+                                           Foreground="#5B4A78"/>
 								<TextBlock Text="Échap : Quitter"
                                            Margin="2,3"
-                                           Foreground="#45636A"/>
+                                           Foreground="#5B4A78"/>
 							</StackPanel>
 						</GroupBox>
 
@@ -978,11 +978,11 @@
                                         VerticalAlignment="Center">
 								<TextBlock Text="Mode plein écran"
                                            FontWeight="SemiBold"
-                                           Foreground="#123B46"
+                                           Foreground="#3A1F63"
                                            Margin="2,3"/>
 								<TextBlock Text="Les transitions et animations configurées seront exécutées pendant la présentation."
                                            TextWrapping="Wrap"
-                                           Foreground="#668087"
+                                           Foreground="#7A6C8F"
                                            Width="310"
                                            Margin="2,3"/>
 							</StackPanel>
@@ -1004,15 +1004,15 @@
 
 			<!-- PANNEAU GAUCHE : DIAPOSITIVES -->
 			<Border Grid.Column="0"
-                    Background="#F3F5F2"
-                    BorderBrush="#DCE4E2"
+                    Background="#F5F2F8"
+                    BorderBrush="#E3DDEB"
                     BorderThickness="0,0,1,0">
 				<DockPanel Margin="10">
 
 					<TextBlock Text="Diapositives"
                                FontSize="14"
                                FontWeight="SemiBold"
-                               Foreground="#123B46"
+                               Foreground="#3A1F63"
                                Margin="5,5,5,12"
                                DockPanel.Dock="Top"/>
 
@@ -1020,7 +1020,7 @@
                             DockPanel.Dock="Bottom"
                             HorizontalAlignment="Stretch"
                             Margin="2,8,2,2"
-                            Background="#20B5A5"
+                            Background="#6B3FA0"
                             Foreground="White"
                             BorderThickness="0"
                             FontWeight="SemiBold"
@@ -1043,7 +1043,7 @@
 							<DataTemplate>
 								<StackPanel Margin="2">
 									<Border Background="White"
-                                            BorderBrush="#CBD8D5"
+                                            BorderBrush="#D8CFE4"
                                             BorderThickness="1"
                                             Padding="3"
                                             Width="165"
@@ -1078,7 +1078,7 @@
                                                HorizontalAlignment="Center"
                                                FontSize="12"
                                                Margin="0,4,0,0"
-                                               Foreground="#45636A"/>
+                                               Foreground="#5B4A78"/>
 								</StackPanel>
 							</DataTemplate>
 						</ListBox.ItemTemplate>
@@ -1098,7 +1098,7 @@
 							<Border Background="White"
                                     Width="960"
                                     Height="540"
-                                    BorderBrush="#CBD8D5"
+                                    BorderBrush="#D8CFE4"
                                     BorderThickness="1">
 								<canvas:SlideCanvas x:Name="slideCanvas"/>
 							</Border>
@@ -1110,7 +1110,7 @@
 			<!-- PANNEAU DROIT : PROPRIETES -->
 			<Border Grid.Column="2"
                     Background="#F7F9F7"
-                    BorderBrush="#DCE4E2"
+                    BorderBrush="#E3DDEB"
                     BorderThickness="1,0,0,0">
 				<ScrollViewer VerticalScrollBarVisibility="Auto">
 					<StackPanel Margin="12">
@@ -1118,12 +1118,12 @@
 						<TextBlock Text="Format de l'élément"
                                    FontSize="14"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,5,0,12"/>
 
 						<TextBlock Text="Position"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,5"/>
 
 						<Grid Margin="0,5">
@@ -1133,7 +1133,7 @@
 							</Grid.ColumnDefinitions>
 
 							<StackPanel Margin="2">
-								<TextBlock Text="Horizontal (X)" Foreground="#668087"/>
+								<TextBlock Text="Horizontal (X)" Foreground="#7A6C8F"/>
 								<TextBox x:Name="txtPositionX"
                                          Text="0"
                                          Padding="5"
@@ -1142,7 +1142,7 @@
 							</StackPanel>
 
 							<StackPanel Grid.Column="1" Margin="2">
-								<TextBlock Text="Vertical (Y)" Foreground="#668087"/>
+								<TextBlock Text="Vertical (Y)" Foreground="#7A6C8F"/>
 								<TextBox x:Name="txtPositionY"
                                          Text="0"
                                          Padding="5"
@@ -1151,11 +1151,11 @@
 							</StackPanel>
 						</Grid>
 
-						<Separator Margin="0,12" Background="#DCE4E2"/>
+						<Separator Margin="0,12" Background="#E3DDEB"/>
 
 						<TextBlock Text="Dimensions"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,5"/>
 
 						<Grid Margin="0,5">
@@ -1165,7 +1165,7 @@
 							</Grid.ColumnDefinitions>
 
 							<StackPanel Margin="2">
-								<TextBlock Text="Largeur" Foreground="#668087"/>
+								<TextBlock Text="Largeur" Foreground="#7A6C8F"/>
 								<TextBox x:Name="txtLargeur"
                                          Text="100"
                                          Padding="5"
@@ -1174,7 +1174,7 @@
 							</StackPanel>
 
 							<StackPanel Grid.Column="1" Margin="2">
-								<TextBlock Text="Hauteur" Foreground="#668087"/>
+								<TextBlock Text="Hauteur" Foreground="#7A6C8F"/>
 								<TextBox x:Name="txtHauteur"
                                          Text="50"
                                          Padding="5"
@@ -1183,15 +1183,15 @@
 							</StackPanel>
 						</Grid>
 
-						<Separator Margin="0,12" Background="#DCE4E2"/>
+						<Separator Margin="0,12" Background="#E3DDEB"/>
 
 						<TextBlock Text="Apparence"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,5"/>
 
 						<TextBlock Text="Couleur de remplissage"
-                                   Foreground="#668087"
+                                   Foreground="#7A6C8F"
                                    Margin="2,8,2,3"/>
 
 						<Button Content="Choisir une couleur"
@@ -1200,7 +1200,7 @@
                                 ToolTip="Modifier la couleur de la forme sélectionnée"/>
 
 						<TextBlock Text="Rotation"
-                                   Foreground="#668087"
+                                   Foreground="#7A6C8F"
                                    Margin="2,12,2,3"/>
 
 						<Slider x:Name="sliderRotation"
@@ -1212,27 +1212,27 @@
 
 						<TextBlock x:Name="txtValeurRotation"
                                    Text="0°"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    HorizontalAlignment="Center"
                                    Margin="2,5"/>
 
-						<Separator Margin="0,15" Background="#DCE4E2"/>
+						<Separator Margin="0,15" Background="#E3DDEB"/>
 
 						<TextBlock Text="Calques de la diapositive"
                                    FontSize="14"
                                    FontWeight="SemiBold"
-                                   Foreground="#123B46"
+                                   Foreground="#3A1F63"
                                    Margin="0,5,0,8"/>
 
 						<TextBlock Text="Sélectionnez un élément dans la liste :"
                                    FontSize="11"
-                                   Foreground="#668087"
+                                   Foreground="#7A6C8F"
                                    Margin="2,0,2,5"/>
 
 						<ListBox x:Name="lstCalques"
                                  Height="190"
                                  Background="White"
-                                 BorderBrush="#DCE4E2"
+                                 BorderBrush="#E3DDEB"
                                  BorderThickness="1"
                                  SelectionMode="Single"
                                  ScrollViewer.VerticalScrollBarVisibility="Auto">
@@ -1245,8 +1245,8 @@
 									<Setter Property="Cursor" Value="Hand"/>
 									<Style.Triggers>
 										<Trigger Property="IsSelected" Value="True">
-											<Setter Property="Background" Value="#E5F4F1"/>
-											<Setter Property="Foreground" Value="#123B46"/>
+											<Setter Property="Background" Value="#EFE8F8"/>
+											<Setter Property="Foreground" Value="#3A1F63"/>
 										</Trigger>
 									</Style.Triggers>
 								</Style>
@@ -1265,7 +1265,7 @@
 						<TextBlock Text="Utilisez les boutons du ruban pour modifier l'ordre des calques."
                                    TextWrapping="Wrap"
                                    FontSize="10"
-                                   Foreground="#668087"
+                                   Foreground="#7A6C8F"
                                    Margin="2,6,2,5"/>
 
 					</StackPanel>
@@ -1276,7 +1276,7 @@
 		<!-- BARRE D'ETAT -->
 		<Border Grid.Row="4"
                 Background="#FFFFFF"
-                BorderBrush="#DCE4E2"
+                BorderBrush="#E3DDEB"
                 BorderThickness="0,1,0,0">
 			<Grid Margin="12,0">
 				<Grid.ColumnDefinitions>
@@ -1286,7 +1286,7 @@
 
 				<TextBlock Text="Mini PowerPoint"
                            FontSize="11"
-                           Foreground="#668087"
+                           Foreground="#7A6C8F"
                            VerticalAlignment="Center"/>
 
 				<StackPanel Grid.Column="1"
@@ -1294,7 +1294,7 @@
                             VerticalAlignment="Center">
 					<TextBlock Text="Zoom"
                                FontSize="11"
-                               Foreground="#45636A"
+                               Foreground="#5B4A78"
                                VerticalAlignment="Center"/>
 					<Slider Width="100"
                             Minimum="50"
@@ -1303,7 +1303,7 @@
                             Margin="10,0"/>
 					<TextBlock Text="100%"
                                FontSize="11"
-                               Foreground="#45636A"
+                               Foreground="#5B4A78"
                                VerticalAlignment="Center"/>
 				</StackPanel>
 			</Grid>
