@@ -512,193 +512,211 @@
 			</TabItem>
 
 			<!-- INSERTION -->
-			<TabItem Header="Insertion">
-				<ScrollViewer HorizontalScrollBarVisibility="Auto"
-                              VerticalScrollBarVisibility="Disabled"
-                              VerticalContentAlignment="Center">
-					<StackPanel Orientation="Horizontal" Margin="5,5">
+<TabItem Header="Insertion">
+    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Disabled"
+                  VerticalContentAlignment="Center">
+        <StackPanel Orientation="Horizontal" Margin="5,5">
 
-						<GroupBox Header="Texte"
-                                  Style="{StaticResource RibbonGroup}"
-                                  Width="150">
-							<Button Content="Zone de texte"
-                                    Height="55"
-                                    Background="#EFE8F8"
-                                    FontWeight="SemiBold"
-                                    Click="BtnTexte_Click"/>
-						</GroupBox>
+            <GroupBox Header="Tableaux"
+                      Style="{StaticResource RibbonGroup}"
+                      Width="270">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-						<GroupBox Header="Formes"
-                                  Style="{StaticResource RibbonGroup}"
-                                  Width="240">
-							<StackPanel>
-								<TextBlock Text="Choisir une forme"
-                                           Foreground="#7A6C8F"
-                                           Margin="3,2"/>
-								<ComboBox x:Name="cmbFormes"
-                                          Width="210"
-                                          Height="35"
-                                          Margin="3"
-                                          IsEditable="False"
-                                          SelectedIndex="-1"
-                                          SelectionChanged="CmbFormes_SelectionChanged"
-                                          ToolTip="Choisir une forme">
-									<ComboBoxItem Content="Rectangle" Tag="Rectangle"/>
-									<ComboBoxItem Content="Rectangle arrondi" Tag="RoundedRectangle"/>
-									<ComboBoxItem Content="Ellipse" Tag="Ellipse"/>
-									<ComboBoxItem Content="Losange" Tag="Diamond"/>
-									<ComboBoxItem Content="Triangle" Tag="Triangle"/>
-									<ComboBoxItem Content="Triangle inversé" Tag="InvertedTriangle"/>
-									<ComboBoxItem Content="Pentagone" Tag="Pentagon"/>
-									<ComboBoxItem Content="Hexagone" Tag="Hexagon"/>
-									<ComboBoxItem Content="Carré" Tag="Square"/>
-									<ComboBoxItem Content="Demi-cercle" Tag="SemiCircle"/>
-									<ComboBoxItem Content="Croix" Tag="Cross"/>
-									<ComboBoxItem Content="Plus" Tag="Plus"/>
-									<ComboBoxItem Content="Étoile à 5 branches" Tag="Star5"/>
-									<ComboBoxItem Content="Étoile à 6 branches" Tag="Star6"/>
-									<ComboBoxItem Content="Flèche droite" Tag="Arrow"/>
-									<ComboBoxItem Content="Flèche gauche" Tag="ArrowLeft"/>
-									<ComboBoxItem Content="Flèche vers le haut" Tag="ArrowUp"/>
-									<ComboBoxItem Content="Flèche vers le bas" Tag="ArrowDown"/>
-									<ComboBoxItem Content="Flèche double" Tag="DoubleArrow"/>
-									<ComboBoxItem Content="Ligne diagonale" Tag="Line"/>
-								</ComboBox>
-								<TextBlock Text="20 formes disponibles"
-                                           Style="{StaticResource GroupTitle}"/>
-							</StackPanel>
-						</GroupBox>
+                        <StackPanel Grid.Column="0" Margin="4">
+                            <TextBlock Text="Nombre de lignes"
+                                       Foreground="#7A6C8F"
+                                       Margin="2,2,2,5"/>
+                            <ComboBox x:Name="cmbLignesTableau"
+                                      Height="32"
+                                      SelectedIndex="2"
+                                      ToolTip="Choisir le nombre de lignes">
+                                <ComboBoxItem Content="1"/>
+                                <ComboBoxItem Content="2"/>
+                                <ComboBoxItem Content="3"/>
+                                <ComboBoxItem Content="4"/>
+                                <ComboBoxItem Content="5"/>
+                                <ComboBoxItem Content="6"/>
+                                <ComboBoxItem Content="7"/>
+                                <ComboBoxItem Content="8"/>
+                                <ComboBoxItem Content="9"/>
+                                <ComboBoxItem Content="10"/>
+                                <ComboBoxItem Content="11"/>
+                                <ComboBoxItem Content="12"/>
+                                <ComboBoxItem Content="13"/>
+                                <ComboBoxItem Content="14"/>
+                                <ComboBoxItem Content="15"/>
+                                <ComboBoxItem Content="16"/>
+                                <ComboBoxItem Content="17"/>
+                                <ComboBoxItem Content="18"/>
+                                <ComboBoxItem Content="19"/>
+                                <ComboBoxItem Content="20"/>
+                            </ComboBox>
+                        </StackPanel>
 
-						<GroupBox Header="Tableaux"
-                                  Style="{StaticResource RibbonGroup}"
-                                  Width="270">
-							<StackPanel>
-								<Grid>
-									<Grid.ColumnDefinitions>
-										<ColumnDefinition Width="*"/>
-										<ColumnDefinition Width="*"/>
-									</Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="1" Margin="4">
+                            <TextBlock Text="Nombre de colonnes"
+                                       Foreground="#7A6C8F"
+                                       Margin="2,2,2,5"/>
+                            <ComboBox x:Name="cmbColonnesTableau"
+                                      Height="32"
+                                      SelectedIndex="2"
+                                      ToolTip="Choisir le nombre de colonnes">
+                                <ComboBoxItem Content="1"/>
+                                <ComboBoxItem Content="2"/>
+                                <ComboBoxItem Content="3"/>
+                                <ComboBoxItem Content="4"/>
+                                <ComboBoxItem Content="5"/>
+                                <ComboBoxItem Content="6"/>
+                                <ComboBoxItem Content="7"/>
+                                <ComboBoxItem Content="8"/>
+                                <ComboBoxItem Content="9"/>
+                                <ComboBoxItem Content="10"/>
+                                <ComboBoxItem Content="11"/>
+                                <ComboBoxItem Content="12"/>
+                                <ComboBoxItem Content="13"/>
+                                <ComboBoxItem Content="14"/>
+                                <ComboBoxItem Content="15"/>
+                                <ComboBoxItem Content="16"/>
+                                <ComboBoxItem Content="17"/>
+                                <ComboBoxItem Content="18"/>
+                                <ComboBoxItem Content="19"/>
+                                <ComboBoxItem Content="20"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
 
-									<StackPanel Grid.Column="0" Margin="4">
-										<TextBlock Text="Nombre de lignes"
-                                                   Foreground="#7A6C8F"
-                                                   Margin="2,2,2,5"/>
-										<ComboBox x:Name="cmbLignesTableau"
-                                                  Height="32"
-                                                  SelectedIndex="2"
-                                                  ToolTip="Choisir le nombre de lignes">
-											<ComboBoxItem Content="1"/>
-											<ComboBoxItem Content="2"/>
-											<ComboBoxItem Content="3"/>
-											<ComboBoxItem Content="4"/>
-											<ComboBoxItem Content="5"/>
-											<ComboBoxItem Content="6"/>
-											<ComboBoxItem Content="7"/>
-											<ComboBoxItem Content="8"/>
-											<ComboBoxItem Content="9"/>
-											<ComboBoxItem Content="10"/>
-											<ComboBoxItem Content="11"/>
-											<ComboBoxItem Content="12"/>
-											<ComboBoxItem Content="13"/>
-											<ComboBoxItem Content="14"/>
-											<ComboBoxItem Content="15"/>
-											<ComboBoxItem Content="16"/>
-											<ComboBoxItem Content="17"/>
-											<ComboBoxItem Content="18"/>
-											<ComboBoxItem Content="19"/>
-											<ComboBoxItem Content="20"/>
-										</ComboBox>
-									</StackPanel>
+                    <Button Content="Insérer un tableau"
+                            Height="38"
+                            Margin="5,8,5,2"
+                            Background="#6B3FA0"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            BorderThickness="0"
+                            Click="BtnInsererTableau_Click"/>
+                </StackPanel>
+            </GroupBox>
 
-									<StackPanel Grid.Column="1" Margin="4">
-										<TextBlock Text="Nombre de colonnes"
-                                                   Foreground="#7A6C8F"
-                                                   Margin="2,2,2,5"/>
-										<ComboBox x:Name="cmbColonnesTableau"
-                                                  Height="32"
-                                                  SelectedIndex="2"
-                                                  ToolTip="Choisir le nombre de colonnes">
-											<ComboBoxItem Content="1"/>
-											<ComboBoxItem Content="2"/>
-											<ComboBoxItem Content="3"/>
-											<ComboBoxItem Content="4"/>
-											<ComboBoxItem Content="5"/>
-											<ComboBoxItem Content="6"/>
-											<ComboBoxItem Content="7"/>
-											<ComboBoxItem Content="8"/>
-											<ComboBoxItem Content="9"/>
-											<ComboBoxItem Content="10"/>
-											<ComboBoxItem Content="11"/>
-											<ComboBoxItem Content="12"/>
-											<ComboBoxItem Content="13"/>
-											<ComboBoxItem Content="14"/>
-											<ComboBoxItem Content="15"/>
-											<ComboBoxItem Content="16"/>
-											<ComboBoxItem Content="17"/>
-											<ComboBoxItem Content="18"/>
-											<ComboBoxItem Content="19"/>
-											<ComboBoxItem Content="20"/>
-										</ComboBox>
-									</StackPanel>
-								</Grid>
+            <GroupBox Header="Modification du tableau"
+                      Style="{StaticResource RibbonGroup}"
+                      Width="230">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-								<Button Content="Insérer un tableau"
-                                        Height="38"
-                                        Margin="5,8,5,2"
-                                        Background="#6B3FA0"
-                                        Foreground="White"
-                                        FontWeight="SemiBold"
-                                        BorderThickness="0"
-                                        Click="BtnInsererTableau_Click"/>
-							</StackPanel>
-						</GroupBox>
+                    <Button Grid.Row="0" Grid.Column="0" Content="+ Ligne"
+                            Height="34" Margin="3"
+                            Background="#EFE8F8" Foreground="#3A1F63" BorderBrush="#D8CFE4"
+                            ToolTip="Ajouter une ligne"
+                            Click="BtnAjouterLigneTableau_Click"/>
+                    <Button Grid.Row="1" Grid.Column="0" Content="- Ligne"
+                            Height="34" Margin="3"
+                            Background="#EFE8F8" Foreground="#3A1F63" BorderBrush="#D8CFE4"
+                            ToolTip="Supprimer une ligne"
+                            Click="BtnSupprimerLigneTableau_Click"/>
+                    <Button Grid.Row="0" Grid.Column="1" Content="+ Colonne"
+                            Height="34" Margin="3"
+                            Background="#EFE8F8" Foreground="#3A1F63" BorderBrush="#D8CFE4"
+                            ToolTip="Ajouter une colonne"
+                            Click="BtnAjouterColonneTableau_Click"/>
+                    <Button Grid.Row="1" Grid.Column="1" Content="- Colonne"
+                            Height="34" Margin="3"
+                            Background="#EFE8F8" Foreground="#3A1F63" BorderBrush="#D8CFE4"
+                            ToolTip="Supprimer une colonne"
+                            Click="BtnSupprimerColonneTableau_Click"/>
+                </Grid>
+            </GroupBox>
 
-						<GroupBox Header="Modification du tableau"
-                                  Style="{StaticResource RibbonGroup}"
-                                  Width="260">
-							<Grid>
-								<Grid.ColumnDefinitions>
-									<ColumnDefinition Width="*"/>
-									<ColumnDefinition Width="*"/>
-								</Grid.ColumnDefinitions>
+            <GroupBox Header="Images"
+                      Style="{StaticResource RibbonGroup}"
+                      Width="150">
+                <Button Content="Insérer une image"
+                        Height="55"
+                        Background="#EFE8F8"
+                        Foreground="#3A1F63"
+                        BorderBrush="#D8CFE4"
+                        FontWeight="SemiBold"
+                        Click="BtnImage_Click"/>
+            </GroupBox>
 
-								<StackPanel Grid.Column="0">
-									<Button Content="+ Ajouter une ligne"
-                                            Click="BtnAjouterLigneTableau_Click"/>
-									<Button Content="- Supprimer une ligne"
-                                            Click="BtnSupprimerLigneTableau_Click"/>
-								</StackPanel>
+            <GroupBox Header="Illustrations"
+                      Style="{StaticResource RibbonGroup}"
+                      Width="420">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Width="225">
+                        <TextBlock Text="Choisir une forme"
+                                   Foreground="#7A6C8F"
+                                   Margin="3,2"/>
+                        <ComboBox x:Name="cmbFormes"
+                                  Width="210"
+                                  Height="35"
+                                  Margin="3"
+                                  IsEditable="False"
+                                  SelectedIndex="-1"
+                                  SelectionChanged="CmbFormes_SelectionChanged"
+                                  ToolTip="Choisir une forme">
+                            <ComboBoxItem Content="Rectangle" Tag="Rectangle"/>
+                            <ComboBoxItem Content="Rectangle arrondi" Tag="RoundedRectangle"/>
+                            <ComboBoxItem Content="Ellipse" Tag="Ellipse"/>
+                            <ComboBoxItem Content="Losange" Tag="Diamond"/>
+                            <ComboBoxItem Content="Triangle" Tag="Triangle"/>
+                            <ComboBoxItem Content="Triangle inversé" Tag="InvertedTriangle"/>
+                            <ComboBoxItem Content="Pentagone" Tag="Pentagon"/>
+                            <ComboBoxItem Content="Hexagone" Tag="Hexagon"/>
+                            <ComboBoxItem Content="Carré" Tag="Square"/>
+                            <ComboBoxItem Content="Demi-cercle" Tag="SemiCircle"/>
+                            <ComboBoxItem Content="Croix" Tag="Cross"/>
+                            <ComboBoxItem Content="Plus" Tag="Plus"/>
+                            <ComboBoxItem Content="Étoile à 5 branches" Tag="Star5"/>
+                            <ComboBoxItem Content="Étoile à 6 branches" Tag="Star6"/>
+                            <ComboBoxItem Content="Flèche droite" Tag="Arrow"/>
+                            <ComboBoxItem Content="Flèche gauche" Tag="ArrowLeft"/>
+                            <ComboBoxItem Content="Flèche vers le haut" Tag="ArrowUp"/>
+                            <ComboBoxItem Content="Flèche vers le bas" Tag="ArrowDown"/>
+                            <ComboBoxItem Content="Flèche double" Tag="DoubleArrow"/>
+                            <ComboBoxItem Content="Ligne diagonale" Tag="Line"/>
+                        </ComboBox>
+                        <TextBlock Text="20 formes disponibles"
+                                   Style="{StaticResource GroupTitle}"/>
+                    </StackPanel>
+                    <Button Content="Insérer un graphique"
+                            Width="150"
+                            Height="55"
+                            Margin="10,0,0,0"
+                            Background="#EFE8F8"
+                            Foreground="#3A1F63"
+                            BorderBrush="#D8CFE4"
+                            FontWeight="SemiBold"
+                            Click="BtnGraphique_Click"/>
+                </StackPanel>
+            </GroupBox>
 
-								<StackPanel Grid.Column="1">
-									<Button Content="+ Ajouter une colonne"
-                                            Click="BtnAjouterColonneTableau_Click"/>
-									<Button Content="- Supprimer une colonne"
-                                            Click="BtnSupprimerColonneTableau_Click"/>
-								</StackPanel>
-							</Grid>
-						</GroupBox>
+            <GroupBox Header="Texte"
+                      Style="{StaticResource RibbonGroup}"
+                      Width="150">
+                <Button Content="Zone de texte"
+                        Height="55"
+                        Background="#EFE8F8"
+                        Foreground="#3A1F63"
+                        BorderBrush="#D8CFE4"
+                        FontWeight="SemiBold"
+                        Click="BtnTexte_Click"/>
+            </GroupBox>
 
-						<GroupBox Header="Images"
-                                  Style="{StaticResource RibbonGroup}"
-                                  Width="150">
-							<Button Content="Insérer une image"
-                                    Height="55"
-                                    Click="BtnImage_Click"/>
-						</GroupBox>
-
-						<GroupBox Header="Graphiques"
-                                  Style="{StaticResource RibbonGroup}"
-                                  Width="160">
-							<Button Content="Insérer un graphique"
-                                    Height="55"
-                                    Background="#EFE8F8"
-                                    FontWeight="SemiBold"
-                                    Click="BtnGraphique_Click"/>
-						</GroupBox>
-
-					</StackPanel>
-				</ScrollViewer>
-			</TabItem>
+        </StackPanel>
+    </ScrollViewer>
+</TabItem>
 
 			<!-- CREATION -->
 			<TabItem Header="Création">
