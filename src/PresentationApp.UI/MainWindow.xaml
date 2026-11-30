@@ -54,14 +54,71 @@
 		</Style>
 
 		<Style x:Key="RibbonGroup" TargetType="{x:Type GroupBox}">
-			<Setter Property="Margin" Value="5,3"/>
-			<Setter Property="Padding" Value="8,5"/>
-			<Setter Property="BorderBrush" Value="#E3DDEB"/>
-			<Setter Property="BorderThickness" Value="1"/>
-			<Setter Property="Background" Value="#FFFFFF"/>
-			<Setter Property="Foreground" Value="#3A1F63"/>
-			<Setter Property="FontSize" Value="11"/>
-		</Style>
+    <Setter Property="Margin" Value="2,3"/>
+    <Setter Property="Padding" Value="6,4"/>
+    <Setter Property="BorderBrush" Value="#E3DDEB"/>
+    <Setter Property="BorderThickness" Value="0,0,1,0"/>
+    <Setter Property="Background" Value="#FFFFFF"/>
+    <Setter Property="Foreground" Value="#3A1F63"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="{x:Type GroupBox}">
+                <Border BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Background="{TemplateBinding Background}"
+                        Padding="{TemplateBinding Padding}">
+                    <DockPanel>
+                        <ContentPresenter DockPanel.Dock="Bottom"
+                                          ContentSource="Header"
+                                          HorizontalAlignment="Center"
+                                          Margin="0,4,0,0"
+                                          TextElement.Foreground="#7A6C8F"/>
+                        <ContentPresenter/>
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+<Style x:Key="RibbonBigButton" TargetType="{x:Type Button}">
+    <Setter Property="Width" Value="130"/>
+    <Setter Property="Height" Value="70"/>
+    <Setter Property="Margin" Value="2"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="#3A1F63"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+                <Border x:Name="bd"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="3">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                   FontFamily="Segoe UI Emoji" FontSize="22"
+                                   Foreground="#6B3FA0" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" TextWrapping="Wrap"
+                                   TextAlignment="Center" Margin="3,2,3,0"/>
+                    </StackPanel>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="bd" Property="Background" Value="#E3DDEB"/>
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="bd" Property="Background" Value="#D8CFE4"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+
 
 		<Style TargetType="{x:Type TabItem}">
 			<Setter Property="Foreground" Value="#5B4A78"/>
@@ -641,7 +698,7 @@
             <GroupBox Header="Images"
                       Style="{StaticResource RibbonGroup}"
                       Width="150">
-                <Button Content="Insérer une image"
+                <Button Style="{StaticResource RibbonBigButton}" Tag="&#x1F5BC;" Content="Ins&#233;rer une image"
                         Height="55"
                         Background="#EFE8F8"
                         Foreground="#3A1F63"
@@ -690,7 +747,7 @@
                         <TextBlock Text="20 formes disponibles"
                                    Style="{StaticResource GroupTitle}"/>
                     </StackPanel>
-                    <Button Content="Insérer un graphique"
+                    <Button Style="{StaticResource RibbonBigButton}" Tag="&#x1F4CA;" Content="Ins&#233;rer un graphique"
                             Width="150"
                             Height="55"
                             Margin="10,0,0,0"
@@ -705,7 +762,7 @@
             <GroupBox Header="Texte"
                       Style="{StaticResource RibbonGroup}"
                       Width="150">
-                <Button Content="Zone de texte"
+                <Button Style="{StaticResource RibbonBigButton}" Tag="&#x1F4DD;" Content="Zone de texte"
                         Height="55"
                         Background="#EFE8F8"
                         Foreground="#3A1F63"
@@ -719,44 +776,59 @@
 </TabItem>
 
 			<!-- CREATION -->
-			<TabItem Header="Création">
-				<ScrollViewer HorizontalScrollBarVisibility="Auto"
-                              VerticalScrollBarVisibility="Disabled"
-                              VerticalContentAlignment="Center">
-					<StackPanel Orientation="Horizontal" Margin="5,5">
-						<GroupBox Header="Thèmes de présentation"
-                                  Style="{StaticResource RibbonGroup}"
-                                  Width="300">
-							<StackPanel>
-								<TextBlock Text="Choisir un thème"
-                                           Foreground="#7A6C8F"
-                                           Margin="3,2,3,5"/>
-								<ComboBox x:Name="cmbThemes"
-                                          Width="250"
-                                          Height="38"
-                                          Margin="3"
-                                          SelectedIndex="-1"
-                                          SelectionChanged="CmbThemes_SelectionChanged"
-                                          ToolTip="Appliquer un thème à la présentation">
-									<ComboBoxItem Content="Moderne bleu"/>
-									<ComboBoxItem Content="Élégant violet"/>
-									<ComboBoxItem Content="Sombre"/>
-									<ComboBoxItem Content="Minimaliste"/>
-									<ComboBoxItem Content="Nature"/>
-								</ComboBox>
-							</StackPanel>
-						</GroupBox>
+			<TabItem Header="Cr&#233;ation">
+    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Disabled">
+        <StackPanel Orientation="Horizontal" Margin="5,5">
+            <GroupBox Header="Th&#232;mes" Style="{StaticResource RibbonGroup}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Tag="Moderne bleu" Click="ThemeCard_Click" ToolTip="Moderne bleu"
+                            Width="70" Height="54" Margin="3" Padding="0"
+                            Background="#FFFFFF" BorderBrush="#2878B5" BorderThickness="2">
+                        <StackPanel>
+                            <TextBlock Text="Aa" FontSize="20" FontWeight="Bold" Foreground="#17365D" HorizontalAlignment="Center"/>
+                            <Rectangle Height="5" Margin="8,3,8,0" Fill="#2878B5"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Tag="&#201;l&#233;gant violet" Click="ThemeCard_Click" ToolTip="&#201;l&#233;gant violet"
+                            Width="70" Height="54" Margin="3" Padding="0"
+                            Background="#F8F5FC" BorderBrush="#8055A6" BorderThickness="2">
+                        <StackPanel>
+                            <TextBlock Text="Aa" FontSize="20" FontWeight="Bold" Foreground="#512D6D" HorizontalAlignment="Center"/>
+                            <Rectangle Height="5" Margin="8,3,8,0" Fill="#8055A6"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Tag="Sombre" Click="ThemeCard_Click" ToolTip="Sombre"
+                            Width="70" Height="54" Margin="3" Padding="0"
+                            Background="#202124" BorderBrush="#D6A84B" BorderThickness="2">
+                        <StackPanel>
+                            <TextBlock Text="Aa" FontSize="20" FontWeight="Bold" Foreground="#FFD966" HorizontalAlignment="Center"/>
+                            <Rectangle Height="5" Margin="8,3,8,0" Fill="#D6A84B"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Tag="Minimaliste" Click="ThemeCard_Click" ToolTip="Minimaliste"
+                            Width="70" Height="54" Margin="3" Padding="0"
+                            Background="#FAF9F6" BorderBrush="#9B8065" BorderThickness="2">
+                        <StackPanel>
+                            <TextBlock Text="Aa" FontSize="20" FontWeight="Bold" Foreground="#333333" HorizontalAlignment="Center"/>
+                            <Rectangle Height="5" Margin="8,3,8,0" Fill="#9B8065"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Tag="Nature" Click="ThemeCard_Click" ToolTip="Nature"
+                            Width="70" Height="54" Margin="3" Padding="0"
+                            Background="#F5F9F3" BorderBrush="#43865A" BorderThickness="2">
+                        <StackPanel>
+                            <TextBlock Text="Aa" FontSize="20" FontWeight="Bold" Foreground="#245C38" HorizontalAlignment="Center"/>
+                            <Rectangle Height="5" Margin="8,3,8,0" Fill="#43865A"/>
+                        </StackPanel>
+                    </Button>
+                    <ComboBox x:Name="cmbThemes" Visibility="Collapsed" SelectionChanged="CmbThemes_SelectionChanged"/>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</TabItem>
 
-						<GroupBox Header="Arrière-plan"
-                                  Style="{StaticResource RibbonGroup}"
-                                  Width="190">
-							<Button Content="Modifier l'arrière-plan"
-                                    Height="55"
-                                    Click="BtnArrierePlan_Click"/>
-						</GroupBox>
-					</StackPanel>
-				</ScrollViewer>
-			</TabItem>
 
 			<!-- TRANSITIONS -->
 			<TabItem Header="Transitions">
@@ -1329,3 +1401,8 @@
 
 	</Grid>
 </Window>
+
+
+
+
+
