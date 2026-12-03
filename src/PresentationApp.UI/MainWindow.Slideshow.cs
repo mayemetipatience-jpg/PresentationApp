@@ -1,11 +1,12 @@
 ﻿using System.Windows;
 using PresentationApp.Core.Models;
-using PresentationApp.UI.Slideshow;
+using PresentationApp.UI.Views;
 
 namespace PresentationApp.UI;
 
-// Lancement du diaporama en plein écran (fenêtre SlideshowWindow de l'Étudiant 2).
-// Les transitions et animations réglées dans le ruban sont jouées automatiquement.
+// Lancement du diaporama en plein écran (fenêtre PresentationWindow de l'Étudiant 5).
+// Les transitions et animations réglées dans le ruban sont jouées automatiquement,
+// et les touches P / L / T / R ouvrent le mode présentateur et le pointeur laser.
 public partial class MainWindow
 {
     private void DemarrerDiaporama(bool depuisSelection)
@@ -22,7 +23,7 @@ public partial class MainWindow
             ? Math.Max(0, diapositives.IndexOf(_vm.SelectedSlide))
             : 0;
 
-        var fenetre = new SlideshowWindow(diapositives, depart) { Owner = this };
+        var fenetre = new PresentationWindow(diapositives, depart) { Owner = this };
         fenetre.ShowDialog();
     }
 }
