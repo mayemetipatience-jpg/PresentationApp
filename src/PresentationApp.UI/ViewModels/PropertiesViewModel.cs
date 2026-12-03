@@ -62,7 +62,10 @@ public class PropertiesViewModel : ObservableObject
     public bool Modifiable => Element is { IsLocked: false };
     public bool EstTexte => Element is TextElement && Modifiable;
     public bool EstForme => Element is ShapeElement && Modifiable;
-    public string TexteVerrouillage => EstVerrouille ? "🔓 Déverrouiller" : "🔒 Verrouiller";
+    public string TexteVerrouillage => EstVerrouille ? "Déverrouiller" : "Verrouiller";
+
+    // Icône du bouton (police Segoe MDL2 Assets) : cadenas ouvert ou fermé
+    public string IconeVerrouillage => EstVerrouille ? "\uE785" : "\uE72E";
 
     public string Titre => Element switch
     {
