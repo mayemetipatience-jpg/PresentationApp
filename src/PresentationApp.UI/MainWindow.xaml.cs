@@ -77,6 +77,7 @@ public partial class MainWindow : Window
         _vm.PropertyChanged += Vm_PropertyChanged;
         _vm.History.Changed += History_Changed;
 
+        BrancherDoubleClicGraphique();
         PreviewKeyDown += MainWindow_PreviewKeyDown;
         Closing += MainWindow_Closing;
 
@@ -198,6 +199,7 @@ public partial class MainWindow : Window
                 }
                 break;
             case ActionRuban.Image: InsererImage(); break;
+            case ActionRuban.Graphique: InsererGraphique(); break;
 
             case ActionRuban.InsererTableau: InsererTableau(); break;
             case ActionRuban.AjouterLigne: ModifierTableau("Ajouter une ligne", t => t.AjouterLigne()); break;
@@ -365,6 +367,7 @@ public partial class MainWindow : Window
             TextElement texte => new TextElement { Text = texte.Text },
             ShapeElement forme => new ShapeElement { ShapeType = forme.ShapeType },
             ImageElement image => new ImageElement { ImagePath = image.ImagePath },
+            ChartElement graphique => ClonerGraphique(graphique),
             TableElement tableau => new TableElement
             {
                 Rows = tableau.Rows,

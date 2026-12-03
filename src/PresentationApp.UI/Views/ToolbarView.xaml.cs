@@ -15,7 +15,7 @@ public enum ActionRuban
     Coller, Couper, Copier,
     NouvelleDiapositive, DupliquerDiapositive, SupprimerDiapositive,
     SupprimerElement,
-    ZoneTexte, Image,
+    ZoneTexte, Image, Graphique,
     InsererTableau, AjouterLigne, SupprimerLigne, AjouterColonne, SupprimerColonne,
     PremierPlan, ArrierePlan, Avancer, Reculer, CouleurFond,
     DiaporamaDebut, DiaporamaSelection

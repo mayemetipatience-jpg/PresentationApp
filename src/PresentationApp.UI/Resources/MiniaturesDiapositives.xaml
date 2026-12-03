@@ -10,6 +10,7 @@
     <conv:ShapeGeometryConverter x:Key="FormeVersGeometrie"/>
     <conv:ImagePathConverter x:Key="CheminVersImage"/>
     <conv:SlideNumberConverter x:Key="NumeroDiapositive"/>
+    <conv:ChartVisualConverter x:Key="GraphiqueVersVisuel"/>
 
     <!-- TEXTE -->
     <DataTemplate DataType="{x:Type models:TextElement}">
@@ -76,6 +77,18 @@
             <Image Source="{Binding ImagePath, Converter={StaticResource CheminVersImage}}"
                    Stretch="Fill"/>
         </Grid>
+    </DataTemplate>
+
+    <!-- GRAPHIQUE : même dessin que sur le canevas -->
+    <DataTemplate DataType="{x:Type models:ChartElement}">
+        <ContentControl Width="{Binding Width}"
+                        Height="{Binding Height}"
+                        Content="{Binding Converter={StaticResource GraphiqueVersVisuel}}"
+                        RenderTransformOrigin="0.5,0.5">
+            <ContentControl.RenderTransform>
+                <RotateTransform Angle="{Binding Rotation}"/>
+            </ContentControl.RenderTransform>
+        </ContentControl>
     </DataTemplate>
 
     <!-- TABLEAU : une grille de cellules (lignes empilées, colonnes de même largeur) -->

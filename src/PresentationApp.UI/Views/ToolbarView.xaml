@@ -156,6 +156,8 @@
                             <Button Content="Zone de texte" Tag="ZoneTexte" Click="Action_Click"
                                     ToolTip="Cliquez ensuite sur la diapositive pour placer le texte"/>
                             <Button Content="Image..." Tag="Image" Click="Action_Click"/>
+                            <Button Content="Graphique" Tag="Graphique" Click="Action_Click"
+                                    ToolTip="Insérer un graphique. Double-cliquez dessus pour modifier ses données."/>
                         </StackPanel>
                     </DockPanel>
 

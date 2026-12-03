@@ -71,6 +71,7 @@ public class PropertiesViewModel : ObservableObject
         ShapeElement forme => "Forme : " + forme.ShapeType,
         ImageElement => "Image",
         TableElement tableau => $"Tableau : {tableau.Rows} x {tableau.Columns}",
+        ChartElement graphique => "Graphique : " + graphique.Title,
         _ => "Élément"
     } + (EstVerrouille ? "  (verrouillé)" : string.Empty);
 
@@ -349,6 +350,9 @@ public class PropertiesViewModel : ObservableObject
                 break;
             case TableElement tableau:
                 nom = $"Tableau : {tableau.Rows} x {tableau.Columns}";
+                break;
+            case ChartElement graphique:
+                nom = "Graphique : " + graphique.Title;
                 break;
             default:
                 nom = "Élément";
