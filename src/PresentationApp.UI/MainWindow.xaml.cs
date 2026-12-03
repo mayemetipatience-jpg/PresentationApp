@@ -671,9 +671,6 @@ public partial class MainWindow : Window
         => MessageBox.Show(this, question, "Confirmation",
                            MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 
-    private void Informer(string message, string titre)
-        => MessageBox.Show(this, message, titre, MessageBoxButton.OK, MessageBoxImage.Information);
-
     private void InformerVerrouille()
         => Informer("Cet élément est verrouillé. Déverrouillez-le pour le modifier.", "Élément verrouillé");
 

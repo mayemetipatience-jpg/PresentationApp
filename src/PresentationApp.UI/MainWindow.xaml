@@ -179,6 +179,24 @@
         <!-- TRIEUSE : remplace la zone d'édition quand on l'affiche (barre d'état) -->
         <views:TrieuseView x:Name="trieuse" Grid.Row="2" Visibility="Collapsed"/>
 
+        <!-- NOTIFICATION : message d'information en haut de la zone de travail, qui disparaît seul -->
+        <Border x:Name="notification" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top"
+                Margin="0,14,0,0" Padding="14,9,18,10" CornerRadius="6" MaxWidth="560"
+                Background="{StaticResource CouleurPrincipale}" Opacity="0" Visibility="Collapsed"
+                IsHitTestVisible="False" AutomationProperties.LiveSetting="Polite">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.3"/>
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE946;" FontFamily="{StaticResource PoliceIcones}" FontSize="16"
+                           Foreground="{StaticResource CouleurCuivre}" VerticalAlignment="Top" Margin="0,1,10,0"/>
+                <StackPanel>
+                    <TextBlock x:Name="txtNotificationTitre" Foreground="White" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtNotification" Foreground="#E6DDF3" TextWrapping="Wrap" MaxWidth="500"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
         <!-- BARRE D'ÉTAT -->
         <Border Grid.Row="3" Background="White" BorderBrush="{StaticResource CouleurBordure}" BorderThickness="0,1,0,0">
             <DockPanel Margin="12,0" LastChildFill="False">
