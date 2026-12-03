@@ -71,7 +71,7 @@ public class PropertiesViewModel : ObservableObject
     {
         null => "Aucun élément sélectionné",
         TextElement => "Zone de texte",
-        ShapeElement forme => "Forme : " + forme.ShapeType,
+        ShapeElement forme => "Forme : " + CatalogueFormes.Nom(forme.ShapeType),
         ImageElement => "Image",
         TableElement tableau => $"Tableau : {tableau.Rows} x {tableau.Columns}",
         ChartElement graphique => "Graphique : " + graphique.Title,
@@ -346,7 +346,7 @@ public class PropertiesViewModel : ObservableObject
                 nom = "Texte : " + (contenu.Length > 25 ? contenu[..25] + "..." : contenu);
                 break;
             case ShapeElement forme:
-                nom = "Forme : " + forme.ShapeType;
+                nom = "Forme : " + CatalogueFormes.Nom(forme.ShapeType);
                 break;
             case ImageElement:
                 nom = "Image";

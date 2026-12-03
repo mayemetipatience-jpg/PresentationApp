@@ -42,6 +42,8 @@ public partial class ToolbarView : UserControl
         cmbLignesTableau.SelectedItem = 3;
         cmbColonnesTableau.SelectedItem = 3;
 
+        galerieFormes.ItemsSource = CatalogueFormes.Toutes;
+
         cmbThemes.ItemsSource = PresentationTheme.GetThemes().Select(t => t.Name).ToList();
     }
 
@@ -73,16 +75,11 @@ public partial class ToolbarView : UserControl
         }
     }
 
-    private void CmbFormes_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    // Un clic sur une forme de la galerie l'insère au centre de la diapositive
+    private void Forme_Click(object sender, RoutedEventArgs e)
     {
-        if (cmbFormes.SelectedItem is not ComboBoxItem { Tag: string nom })
-            return;
-
-        if (Enum.TryParse(nom, out ShapeType type))
+        if (sender is FrameworkElement { Tag: ShapeType type })
             FormeDemandee?.Invoke(type);
-
-        // On remet la liste à vide pour pouvoir insérer deux fois la même forme
-        cmbFormes.SelectedIndex = -1;
     }
 
     private void CmbThemes_SelectionChanged(object sender, SelectionChangedEventArgs e)
