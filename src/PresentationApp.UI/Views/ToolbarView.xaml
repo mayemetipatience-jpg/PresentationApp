@@ -294,19 +294,89 @@
         <!-- ================= CRÉATION ================= -->
         <TabItem Header="Création">
             <StackPanel Orientation="Horizontal">
+                <!-- Galerie des thèmes : chaque carte montre le fond, la police et les couleurs du thème -->
                 <DockPanel Style="{StaticResource Groupe}">
-                    <TextBlock DockPanel.Dock="Bottom" Text="Thème de la présentation" Style="{StaticResource TitreGroupe}"/>
-                    <ComboBox x:Name="cmbThemes" Width="200" Height="26" VerticalAlignment="Center"
-                              SelectionChanged="CmbThemes_SelectionChanged"
-                              ToolTip="Couleurs et police appliquées à toutes les diapositives"/>
+                    <TextBlock DockPanel.Dock="Bottom" Text="Thèmes (appliqués à toute la présentation)"
+                               Style="{StaticResource TitreGroupe}"/>
+                    <ListBox x:Name="galerieThemes" SelectionChanged="GalerieThemes_SelectionChanged"
+                             Background="Transparent" BorderThickness="0" VerticalAlignment="Center"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="ToolTip" Value="{Binding Name}"/>
+                                <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="anneau" Margin="2,0" Padding="2" CornerRadius="5"
+                                                    BorderThickness="2" BorderBrush="Transparent">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="anneau" Property="BorderBrush" Value="{StaticResource CouleurSelection}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="anneau" Property="BorderBrush" Value="{StaticResource CouleurAccent}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="92" Height="52" CornerRadius="3" Background="{Binding BackgroundColor}"
+                                        BorderBrush="{StaticResource CouleurBordure}" BorderThickness="1">
+                                    <Grid>
+                                        <StackPanel Margin="7,5,0,0">
+                                            <TextBlock Text="Aa" FontFamily="{Binding FontFamily}" FontSize="17" FontWeight="Bold"
+                                                       Foreground="{Binding TitleColor}"/>
+                                            <TextBlock Text="{Binding Name}" FontSize="9" Foreground="{Binding TextColor}"
+                                                       TextTrimming="CharacterEllipsis" Width="78"/>
+                                        </StackPanel>
+                                        <Border Height="5" VerticalAlignment="Bottom" CornerRadius="0,0,2,2"
+                                                Background="{Binding PrimaryColor}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                 </DockPanel>
 
                 <Border Style="{StaticResource SeparateurGroupe}"/>
 
+                <!-- Fond de la diapositive : une pastille par couleur -->
                 <DockPanel Style="{StaticResource Groupe}">
-                    <TextBlock DockPanel.Dock="Bottom" Text="Diapositive" Style="{StaticResource TitreGroupe}"/>
-                    <Button Style="{StaticResource BoutonRubanGrand}" views:Icone.Glyphe="&#xE771;"
-                            Content="Couleur de fond" Tag="CouleurFond" Click="Action_Click"/>
+                    <TextBlock DockPanel.Dock="Bottom" Text="Fond de la diapositive" Style="{StaticResource TitreGroupe}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ItemsControl x:Name="paletteFonds" Width="168" VerticalAlignment="Center">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Width="26" Height="24" Padding="3" Margin="0,1,2,1" Tag="{Binding Hex}"
+                                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                                            ToolTip="{Binding Nom}" AutomationProperties.Name="{Binding Nom}" Click="Fond_Click">
+                                        <Border Background="{Binding Hex}" CornerRadius="3" BorderBrush="#B9AFC8" BorderThickness="1"/>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Style="{StaticResource BoutonRubanGrand}" views:Icone.Glyphe="&#xE8AB;"
+                                Content="Appliquer partout" Tag="FondPartout" Click="Action_Click"
+                                ToolTip="Donner le fond de cette diapositive à toutes les diapositives"/>
+                    </StackPanel>
                 </DockPanel>
             </StackPanel>
         </TabItem>

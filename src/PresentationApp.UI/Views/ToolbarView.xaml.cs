@@ -17,7 +17,7 @@ public enum ActionRuban
     SupprimerElement,
     ZoneTexte, Image, Graphique,
     InsererTableau, AjouterLigne, SupprimerLigne, AjouterColonne, SupprimerColonne,
-    PremierPlan, ArrierePlan, Avancer, Reculer, CouleurFond,
+    PremierPlan, ArrierePlan, Avancer, Reculer, FondPartout,
     DiaporamaDebut, DiaporamaSelection
 }
 
@@ -30,6 +30,7 @@ public partial class ToolbarView : UserControl
     public event Action<ActionRuban>? ActionDemandee;
     public event Action<ShapeType>? FormeDemandee;
     public event Action<string>? ThemeDemande;
+    public event Action<string>? FondDemande;
 
     public ToolbarView()
     {
@@ -44,8 +45,18 @@ public partial class ToolbarView : UserControl
 
         galerieFormes.ItemsSource = CatalogueFormes.Toutes;
 
-        cmbThemes.ItemsSource = PresentationTheme.GetThemes().Select(t => t.Name).ToList();
+        galerieThemes.ItemsSource = PresentationTheme.GetThemes();
+        paletteFonds.ItemsSource = CouleursDeFond;
     }
+
+    // Couleurs proposées pour le fond des diapositives
+    public static IReadOnlyList<CouleurChoix> CouleursDeFond { get; } = new CouleurChoix[]
+    {
+        new("Blanc", "#FFFFFF"), new("Gris très clair", "#F2F2F2"), new("Ivoire", "#FAF9F6"),
+        new("Bleu pâle", "#DDEBF7"), new("Vert pâle", "#E2F0D9"), new("Jaune pâle", "#FFF2CC"),
+        new("Orange pâle", "#FCE4D6"), new("Violet pâle", "#E4DFEC"), new("Bleu nuit", "#1F3864"),
+        new("Violet foncé", "#3A1F63"), new("Vert forêt", "#245C38"), new("Anthracite", "#202124")
+    };
 
     public int LignesTableau => cmbLignesTableau.SelectedItem as int? ?? 3;
     public int ColonnesTableau => cmbColonnesTableau.SelectedItem as int? ?? 3;
@@ -61,7 +72,7 @@ public partial class ToolbarView : UserControl
     public void AfficherTheme(string nom)
     {
         _majTheme = true;
-        cmbThemes.SelectedItem = nom;
+        galerieThemes.SelectedItem = galerieThemes.Items.OfType<PresentationTheme>().FirstOrDefault(t => t.Name == nom);
         _majTheme = false;
     }
 
@@ -82,10 +93,17 @@ public partial class ToolbarView : UserControl
             FormeDemandee?.Invoke(type);
     }
 
-    private void CmbThemes_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void GalerieThemes_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (!_majTheme && cmbThemes.SelectedItem is string nom)
-            ThemeDemande?.Invoke(nom);
+        if (!_majTheme && galerieThemes.SelectedItem is PresentationTheme theme)
+            ThemeDemande?.Invoke(theme.Name);
+    }
+
+    // Une pastille de couleur = nouveau fond pour la diapositive affichée
+    private void Fond_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string couleur })
+            FondDemande?.Invoke(couleur);
     }
 
     // Entrée dans un champ numérique = valider la valeur

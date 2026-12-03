@@ -29,11 +29,6 @@ public partial class MainWindow : Window
     private SlideElement? _elementCopie;   // presse-papiers interne
     private bool _modifie;                 // modifications non enregistrées ?
 
-    private readonly string[] _couleursFond =
-    {
-        "#FFFFFF", "#F2F2F2", "#DDEBF7", "#E2F0D9", "#FFF2CC", "#FCE4D6", "#E4DFEC"
-    };
-    private int _indexCouleurFond;
 
     public MainWindow()
     {
@@ -59,6 +54,7 @@ public partial class MainWindow : Window
         ruban.ActionDemandee += Ruban_ActionDemandee;
         ruban.FormeDemandee += AjouterForme;
         ruban.ThemeDemande += AppliquerTheme;
+        ruban.FondDemande += ChangerCouleurFond;
 
         // Réglages faits hors historique (animations, transitions, verrouillage)
         _effets.Modifie += MarquerModifie;
@@ -212,7 +208,7 @@ public partial class MainWindow : Window
             case ActionRuban.Avancer: ModifierCalque(slideCanvas.AvancerDUnCalque); break;
             case ActionRuban.Reculer: ModifierCalque(slideCanvas.ReculerDUnCalque); break;
 
-            case ActionRuban.CouleurFond: ChangerCouleurFond(); break;
+            case ActionRuban.FondPartout: AppliquerFondPartout(); break;
 
             case ActionRuban.DiaporamaDebut: DemarrerDiaporama(depuisSelection: false); break;
             case ActionRuban.DiaporamaSelection: DemarrerDiaporama(depuisSelection: true); break;
@@ -413,19 +409,39 @@ public partial class MainWindow : Window
         SlideCanvas_DiapositiveModifiee();
     }
 
-    // Change la couleur de fond (annulable avec Ctrl+Z)
-    private void ChangerCouleurFond()
+    // Change la couleur de fond de la diapositive affichée (annulable avec Ctrl+Z)
+    private void ChangerCouleurFond(string nouvelle)
     {
-        if (_vm.SelectedSlide is not { } diapositive)
+        if (_vm.SelectedSlide is not { } diapositive ||
+            string.Equals(diapositive.BackgroundColor, nouvelle, StringComparison.OrdinalIgnoreCase))
             return;
 
-        _indexCouleurFond = (_indexCouleurFond + 1) % _couleursFond.Length;
         string ancienne = diapositive.BackgroundColor;
-        string nouvelle = _couleursFond[_indexCouleurFond];
-
         _vm.History.Execute(new ActionAnnulable("Couleur de fond",
             faire: () => diapositive.BackgroundColor = nouvelle,
             defaire: () => diapositive.BackgroundColor = ancienne));
+    }
+
+    // Donne le fond de la diapositive affichée à toutes les autres (annulable en une fois)
+    private void AppliquerFondPartout()
+    {
+        if (_vm.SelectedSlide is not { } modele)
+            return;
+
+        string couleur = modele.BackgroundColor;
+        var anciennes = _vm.Slides.ToDictionary(d => d, d => d.BackgroundColor);
+
+        _vm.History.Execute(new ActionAnnulable("Fond sur toutes les diapositives",
+            faire: () =>
+            {
+                foreach (Slide diapositive in anciennes.Keys)
+                    diapositive.BackgroundColor = couleur;
+            },
+            defaire: () =>
+            {
+                foreach (var (diapositive, ancienne) in anciennes)
+                    diapositive.BackgroundColor = ancienne;
+            }));
     }
 
     private void SupprimerElement()
