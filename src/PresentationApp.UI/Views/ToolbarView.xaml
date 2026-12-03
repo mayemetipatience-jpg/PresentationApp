@@ -49,7 +49,15 @@
     </UserControl.Resources>
 
     <TabControl x:Name="onglets" SelectedIndex="1" Template="{StaticResource ModeleRuban}"
-                ItemContainerStyle="{StaticResource OngletRuban}">
+                ItemContainerStyle="{StaticResource OngletRuban}"
+                PreviewMouseLeftButtonDown="Onglets_PreviewMouseLeftButtonDown">
+
+        <!-- Bouton à droite des onglets (placé par le modèle grâce à Tag) : replier / déplier le ruban -->
+        <TabControl.Tag>
+            <Button x:Name="btnReplier" Style="{StaticResource BoutonIcone}" Content="&#xE70E;" FontSize="11"
+                    ToolTip="Réduire le ruban (Ctrl+F1)" AutomationProperties.Name="Réduire le ruban"
+                    Click="BtnReplier_Click"/>
+        </TabControl.Tag>
 
         <!-- ================= FICHIER ================= -->
         <TabItem Header="Fichier">

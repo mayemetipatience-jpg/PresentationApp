@@ -585,6 +585,14 @@ public partial class MainWindow : Window
         bool ctrl = Keyboard.Modifiers.HasFlag(ModifierKeys.Control);
         bool maj = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
 
+        // Ctrl+F1 : replier / déplier le ruban
+        if (ctrl && e.Key == Key.F1)
+        {
+            ruban.BasculerRepli();
+            e.Handled = true;
+            return;
+        }
+
         // Diaporama : F5 depuis le début, Maj+F5 depuis la diapositive actuelle
         if (e.Key == Key.F5)
         {

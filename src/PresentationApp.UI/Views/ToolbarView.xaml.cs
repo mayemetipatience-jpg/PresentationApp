@@ -68,6 +68,56 @@ public partial class ToolbarView : UserControl
         _majTheme = false;
     }
 
+    // ---------- Ruban replié (Ctrl+F1, double-clic sur un onglet, bouton chevron) ----------
+
+    private bool _replie;
+
+    public bool Replie
+    {
+        get => _replie;
+        set
+        {
+            _replie = value;
+            onglets.ApplyTemplate();
+            if (onglets.Template.FindName("bande", onglets) is FrameworkElement bande)
+                bande.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
+
+            btnReplier.Content = value ? "\uE70D" : "\uE70E";
+            btnReplier.ToolTip = value ? "Afficher le ruban (Ctrl+F1)" : "Réduire le ruban (Ctrl+F1)";
+            System.Windows.Automation.AutomationProperties.SetName(btnReplier,
+                value ? "Afficher le ruban" : "Réduire le ruban");
+        }
+    }
+
+    public void BasculerRepli() => Replie = !Replie;
+
+    private void BtnReplier_Click(object sender, RoutedEventArgs e) => BasculerRepli();
+
+    // Clic sur un onglet : rouvre le ruban s'il est replié. Double-clic : replie / déplie.
+    private void Onglets_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!ClicSurUnOnglet(e.OriginalSource as DependencyObject))
+            return;
+
+        if (e.ClickCount == 2)
+            BasculerRepli();
+        else if (_replie)
+            Replie = false;
+    }
+
+    private static bool ClicSurUnOnglet(DependencyObject? element)
+    {
+        while (element != null && element is not TabControl)
+        {
+            if (element is TabItem)
+                return true;
+            element = element is System.Windows.Media.Visual
+                ? System.Windows.Media.VisualTreeHelper.GetParent(element)
+                : LogicalTreeHelper.GetParent(element);
+        }
+        return false;
+    }
+
     // Affiche les dernières présentations dans l'onglet Fichier
     public void AfficherRecents(IEnumerable<string> chemins)
     {
