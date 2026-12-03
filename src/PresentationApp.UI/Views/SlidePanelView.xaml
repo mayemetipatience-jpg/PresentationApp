@@ -14,7 +14,7 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Border Background="#F3F5F2" BorderBrush="#DCE4E2" BorderThickness="0,0,1,0">
+    <Border Background="{StaticResource CouleurFond}" BorderBrush="{StaticResource CouleurBordure}" BorderThickness="0,0,1,0">
         <DockPanel Margin="8">
 
             <TextBlock Text="Diapositives"
@@ -24,7 +24,7 @@
 
             <TextBlock Text="Glisser pour réordonner, clic droit pour plus d'actions"
                        DockPanel.Dock="Top"
-                       FontSize="10" Foreground="#888888" TextWrapping="Wrap"
+                       FontSize="10" Foreground="{StaticResource CouleurTexteSecondaire}" TextWrapping="Wrap"
                        Margin="4,0,4,8"/>
 
             <Button Content="+ Nouvelle diapositive"
@@ -72,7 +72,7 @@
                         <StackPanel Margin="2">
                             <!-- Une diapositive fait 960 x 540 : la Viewbox la réduit à la taille de la miniature -->
                             <Border Background="White"
-                                    BorderBrush="#BBBBBB" BorderThickness="1"
+                                    BorderBrush="{StaticResource CouleurBordure}" BorderThickness="1"
                                     Width="165" Height="93">
                                 <Viewbox Stretch="Uniform">
                                     <Canvas Width="960" Height="540" ClipToBounds="True"
@@ -96,7 +96,7 @@
                             </Border>
 
                             <TextBlock HorizontalAlignment="Center"
-                                       FontSize="12" Foreground="#444444"
+                                       FontSize="12" Foreground="{StaticResource CouleurTexte}"
                                        Margin="0,4,0,0">
                                 <TextBlock.Text>
                                     <MultiBinding Converter="{StaticResource NumeroDiapositive}"

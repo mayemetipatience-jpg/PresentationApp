@@ -30,6 +30,7 @@
     </UserControl.Resources>
 
     <TabControl x:Name="onglets" SelectedIndex="1" Height="132"
+                ItemContainerStyle="{StaticResource OngletRuban}"
                 Background="White" BorderBrush="{StaticResource CouleurBordure}" Padding="6,4">
 
         <!-- ================= FICHIER ================= -->

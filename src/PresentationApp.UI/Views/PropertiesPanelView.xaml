@@ -30,16 +30,16 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Border Background="#F7F9F7" BorderBrush="#DCE4E2" BorderThickness="1,0,0,0">
+    <Border Background="{StaticResource CouleurFond}" BorderBrush="{StaticResource CouleurBordure}" BorderThickness="1,0,0,0">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="12">
 
                 <TextBlock Text="Format de l'élément" FontSize="14" FontWeight="SemiBold"/>
-                <TextBlock Text="{Binding Titre}" Foreground="#20B5A5" FontWeight="SemiBold" Margin="0,2,0,4"/>
+                <TextBlock Text="{Binding Titre}" Foreground="{StaticResource CouleurAccent}" FontWeight="SemiBold" Margin="0,2,0,4"/>
 
                 <TextBlock Text="Cliquez sur un élément de la diapositive pour modifier ses propriétés."
                            Visibility="{Binding AucunElement, Converter={StaticResource VraiVersVisible}}"
-                           TextWrapping="Wrap" FontSize="11" Foreground="#888888" Margin="0,6"/>
+                           TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource CouleurTexteSecondaire}" Margin="0,6"/>
 
                 <!-- ===== VERROUILLAGE ===== -->
                 <Button Content="{Binding TexteVerrouillage}" Command="{Binding VerrouillerCommand}"
@@ -81,7 +81,7 @@
                                  Text="{Binding Height, StringFormat={}{0:0.##}, UpdateSourceTrigger=LostFocus}"/>
                     </Grid>
                     <TextBlock Text="Appuyez sur Entrée pour valider une valeur."
-                               FontSize="10" Foreground="#888888" Margin="2,0,2,0"/>
+                               FontSize="10" Foreground="{StaticResource CouleurTexteSecondaire}" Margin="2,0,2,0"/>
 
                     <TextBlock Text="Rotation" Style="{StaticResource TitreSection}"/>
                     <DockPanel>
@@ -143,13 +143,13 @@
                 <Separator Margin="0,14,0,0"/>
                 <TextBlock Text="Calques de la diapositive" Style="{StaticResource TitreSection}"/>
                 <TextBlock Text="Du premier plan (en haut) à l'arrière-plan (en bas)."
-                           FontSize="11" Foreground="#777777" Margin="2,0,2,5" TextWrapping="Wrap"/>
+                           FontSize="11" Foreground="{StaticResource CouleurTexteSecondaire}" Margin="2,0,2,5" TextWrapping="Wrap"/>
 
                 <ListBox ItemsSource="{Binding Calques}"
                          SelectedItem="{Binding CalqueSelectionne}"
                          DisplayMemberPath="Nom"
                          Height="170"
-                         Background="White" BorderBrush="#CCCCCC">
+                         Background="White" BorderBrush="{StaticResource CouleurBordure}">
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem">
                             <Setter Property="Padding" Value="6"/>
