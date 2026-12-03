@@ -47,17 +47,8 @@ public partial class ToolbarView : UserControl
         galerieFormes.ItemsSource = CatalogueFormes.Toutes;
 
         galerieThemes.ItemsSource = PresentationTheme.GetThemes();
-        paletteFonds.ItemsSource = CouleursDeFond;
+        paletteFonds.ItemsSource = PropertiesViewModel.CouleursDeFond;
     }
-
-    // Couleurs proposées pour le fond des diapositives
-    public static IReadOnlyList<CouleurChoix> CouleursDeFond { get; } = new CouleurChoix[]
-    {
-        new("Blanc", "#FFFFFF"), new("Gris très clair", "#F2F2F2"), new("Ivoire", "#FAF9F6"),
-        new("Bleu pâle", "#DDEBF7"), new("Vert pâle", "#E2F0D9"), new("Jaune pâle", "#FFF2CC"),
-        new("Orange pâle", "#FCE4D6"), new("Violet pâle", "#E4DFEC"), new("Bleu nuit", "#1F3864"),
-        new("Violet foncé", "#3A1F63"), new("Vert forêt", "#245C38"), new("Anthracite", "#202124")
-    };
 
     public int LignesTableau => cmbLignesTableau.SelectedItem as int? ?? 3;
     public int ColonnesTableau => cmbColonnesTableau.SelectedItem as int? ?? 3;

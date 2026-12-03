@@ -144,9 +144,9 @@
         <!-- ZONE DE TRAVAIL -->
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="220"/>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="270"/>
             </Grid.ColumnDefinitions>
 
             <views:SlidePanelView x:Name="panneauDiapositives" Grid.Column="0"/>

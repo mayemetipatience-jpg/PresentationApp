@@ -55,12 +55,17 @@ public partial class MainWindow : Window
         ruban.ActionDemandee += Ruban_ActionDemandee;
         ruban.FormeDemandee += AjouterForme;
         ruban.ThemeDemande += AppliquerTheme;
-        ruban.FondDemande += ChangerCouleurFond;
+        ruban.FondDemande += couleur => _proprietes.CouleurFondDiapositive = couleur;
         ruban.RecentDemande += chemin => Ouvrir(chemin);
         ruban.AfficherRecents(_recents.Chemins);
 
         // Réglages faits hors historique (animations, transitions, verrouillage)
         _effets.Modifie += MarquerModifie;
+        _proprietes.ModifierGraphiqueDemande += () =>
+        {
+            if (_vm.SelectedElement is ChartElement graphique)
+                ModifierGraphique(graphique);
+        };
         _proprietes.VerrouillageModifie += () =>
         {
             slideCanvas.ActualiserEtatVerrouillage();
@@ -416,19 +421,6 @@ public partial class MainWindow : Window
         }
         action();
         SlideCanvas_DiapositiveModifiee();
-    }
-
-    // Change la couleur de fond de la diapositive affichée (annulable avec Ctrl+Z)
-    private void ChangerCouleurFond(string nouvelle)
-    {
-        if (_vm.SelectedSlide is not { } diapositive ||
-            string.Equals(diapositive.BackgroundColor, nouvelle, StringComparison.OrdinalIgnoreCase))
-            return;
-
-        string ancienne = diapositive.BackgroundColor;
-        _vm.History.Execute(new ActionAnnulable("Couleur de fond",
-            faire: () => diapositive.BackgroundColor = nouvelle,
-            defaire: () => diapositive.BackgroundColor = ancienne));
     }
 
     // Donne le fond de la diapositive affichée à toutes les autres (annulable en une fois)

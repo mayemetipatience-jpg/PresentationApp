@@ -263,6 +263,98 @@
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
 
+    <!-- Section repliable du panneau de propriétés : titre + flèche, contenu en dessous -->
+    <Style x:Key="Section" TargetType="Expander">
+        <Setter Property="IsExpanded" Value="True"/>
+        <Setter Property="Margin" Value="0,0,0,2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Expander">
+                    <DockPanel>
+                        <ToggleButton DockPanel.Dock="Top" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                      HorizontalContentAlignment="Stretch" Cursor="Hand"
+                                      AutomationProperties.Name="{TemplateBinding Header}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="fond" Background="Transparent" Padding="2,7" CornerRadius="3"
+                                            BorderBrush="{StaticResource CouleurBordure}" BorderThickness="0,1,0,0">
+                                        <DockPanel>
+                                            <TextBlock x:Name="fleche" DockPanel.Dock="Right" Text="&#xE70D;" FontSize="10"
+                                                       FontFamily="{StaticResource PoliceIcones}" VerticalAlignment="Center"
+                                                       Foreground="{StaticResource CouleurTexteSecondaire}" Margin="0,0,4,0"/>
+                                            <ContentPresenter/>
+                                        </DockPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="fleche" Property="Text" Value="&#xE70E;"/>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="fond" Property="Background" Value="{StaticResource CouleurAccentClair}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                            <TextBlock Text="{TemplateBinding Header}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource CouleurPrincipale}"/>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="contenu" Margin="2,0,2,10" Visibility="Collapsed"/>
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="contenu" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Choix d'une couleur en pastilles. À utiliser avec ItemsSource = liste de CouleurChoix
+         et SelectedValue = code de la couleur (SelectedValuePath = Hex). -->
+    <Style x:Key="PaletteCouleurs" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+        <Setter Property="SelectedValuePath" Value="Hex"/>
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="ToolTip" Value="{Binding Nom}"/>
+                    <Setter Property="AutomationProperties.Name" Value="{Binding Nom}"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <Border x:Name="anneau" Padding="2" Margin="0,0,2,2" CornerRadius="4"
+                                        BorderThickness="2" BorderBrush="Transparent">
+                                    <Border Width="18" Height="18" CornerRadius="3" Background="{Binding Hex}"
+                                            BorderBrush="#B9AFC8" BorderThickness="1"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="anneau" Property="BorderBrush" Value="#C9B5E6"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="anneau" Property="BorderBrush" Value="{StaticResource CouleurAccent}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Liste de couleurs avec un carré de couleur devant le nom -->
     <DataTemplate x:Key="ModeleCouleur">
         <StackPanel Orientation="Horizontal">

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
 using PresentationApp.Core.Commands;
 using PresentationApp.Core.Models;
+using PresentationApp.UI.Services;
 
 namespace PresentationApp.UI.ViewModels;
 
@@ -28,6 +29,7 @@ public class PropertiesViewModel : ObservableObject
         AlignerDroiteCommand = new RelayCommand(() => TextAlignment = "Right", () => EstTexte);
         PivoterCommand = new RelayCommand(() => Rotation = Rotation + 90, () => Modifiable);
         VerrouillerCommand = new RelayCommand(BasculerVerrouillage, () => AElement);
+        ModifierGraphiqueCommand = new RelayCommand(() => ModifierGraphiqueDemande?.Invoke(), () => EstGraphique);
 
         _main.PropertyChanged += (_, e) =>
         {
@@ -62,6 +64,7 @@ public class PropertiesViewModel : ObservableObject
     public bool Modifiable => Element is { IsLocked: false };
     public bool EstTexte => Element is TextElement && Modifiable;
     public bool EstForme => Element is ShapeElement && Modifiable;
+    public bool EstGraphique => Element is ChartElement && Modifiable;
     public string TexteVerrouillage => EstVerrouille ? "Déverrouiller" : "Verrouiller";
 
     // Icône du bouton (police Segoe MDL2 Assets) : cadenas ouvert ou fermé
@@ -80,6 +83,65 @@ public class PropertiesViewModel : ObservableObject
 
     // Prévient la fenêtre pour que le canevas bloque (ou débloque) l'élément
     public event Action? VerrouillageModifie;
+
+    // La fenêtre ouvre l'éditeur de graphique (ChartEditorWindow)
+    public event Action? ModifierGraphiqueDemande;
+
+    // ---------- Diapositive affichée (quand aucun élément n'est sélectionné) ----------
+
+    public string TitreDiapositive
+    {
+        get
+        {
+            if (_main.SelectedSlide is not { } diapositive)
+                return "Aucune diapositive";
+            int numero = _main.Slides.IndexOf(diapositive) + 1;
+            return $"Diapositive {numero} sur {_main.SlideCount}";
+        }
+    }
+
+    public string ResumeDiapositive
+    {
+        get
+        {
+            if (_main.SelectedSlide is not { } diapositive)
+                return string.Empty;
+            int nombre = diapositive.Elements.Count;
+            string elements = nombre switch { 0 => "Aucun élément", 1 => "1 élément", _ => $"{nombre} éléments" };
+            string transition = diapositive.Transition.Type == TransitionType.None
+                ? "pas de transition"
+                : "transition « " + EffetsViewModel.NomTransition(diapositive.Transition.Type) + " »";
+            return $"{elements} · {transition}";
+        }
+    }
+
+    // Couleur de fond de la diapositive affichée (annulable avec Ctrl+Z)
+    public string CouleurFondDiapositive
+    {
+        get => Majuscules(_main.SelectedSlide?.BackgroundColor);
+        set
+        {
+            if (_main.SelectedSlide is not { } diapositive || string.IsNullOrWhiteSpace(value) ||
+                string.Equals(diapositive.BackgroundColor, value, StringComparison.OrdinalIgnoreCase))
+                return;
+
+            string ancienne = diapositive.BackgroundColor;
+            _main.History.Execute(new ActionAnnulable("Couleur de fond",
+                faire: () => diapositive.BackgroundColor = value,
+                defaire: () => diapositive.BackgroundColor = ancienne));
+        }
+    }
+
+    // Couleurs proposées pour le fond (ruban « Création » et panneau de propriétés)
+    public static IReadOnlyList<CouleurChoix> CouleursDeFond { get; } = new CouleurChoix[]
+    {
+        new("Blanc", "#FFFFFF"), new("Gris très clair", "#F2F2F2"), new("Ivoire", "#FAF9F6"),
+        new("Bleu pâle", "#DDEBF7"), new("Vert pâle", "#E2F0D9"), new("Jaune pâle", "#FFF2CC"),
+        new("Orange pâle", "#FCE4D6"), new("Violet pâle", "#E4DFEC"), new("Bleu nuit", "#1F3864"),
+        new("Violet foncé", "#3A1F63"), new("Vert forêt", "#245C38"), new("Anthracite", "#202124")
+    };
+
+    public IReadOnlyList<CouleurChoix> CouleursFond => CouleursDeFond;
 
     // ---------- Listes proposées à l'utilisateur ----------
 
@@ -253,6 +315,7 @@ public class PropertiesViewModel : ObservableObject
     public RelayCommand AlignerDroiteCommand { get; }
     public RelayCommand PivoterCommand { get; }
     public RelayCommand VerrouillerCommand { get; }
+    public RelayCommand ModifierGraphiqueCommand { get; }
 
     private void BasculerVerrouillage()
     {
@@ -301,6 +364,7 @@ public class PropertiesViewModel : ObservableObject
         AlignerDroiteCommand.RaiseCanExecuteChanged();
         PivoterCommand.RaiseCanExecuteChanged();
         VerrouillerCommand.RaiseCanExecuteChanged();
+        ModifierGraphiqueCommand.RaiseCanExecuteChanged();
     }
 
     private SlideElement? ElementModifiable => Modifiable ? Element : null;

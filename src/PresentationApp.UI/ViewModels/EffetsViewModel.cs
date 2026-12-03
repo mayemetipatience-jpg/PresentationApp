@@ -35,7 +35,13 @@ public class EffetsViewModel : ObservableObject
 
     // ---------- Listes ----------
 
-    public IReadOnlyList<Choix<TransitionType>> Transitions { get; } = new Choix<TransitionType>[]
+    public IReadOnlyList<Choix<TransitionType>> Transitions => ListeTransitions;
+
+    // Nom français d'une transition (ex : Fade -> « Fondu »)
+    public static string NomTransition(TransitionType type)
+        => ListeTransitions.FirstOrDefault(t => t.Valeur == type)?.Nom ?? type.ToString();
+
+    private static readonly Choix<TransitionType>[] ListeTransitions =
     {
         new("Aucune", TransitionType.None), new("Fondu", TransitionType.Fade),
         new("Balayage", TransitionType.Wipe), new("Poussée", TransitionType.Push),
