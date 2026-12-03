@@ -1,0 +1,112 @@
+<UserControl x:Class="PresentationApp.UI.Views.SlidePanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Panneau de gauche : miniatures des diapositives (numéro à gauche, comme PowerPoint).
+         DataContext = SlideListViewModel -->
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/PresentationApp.UI;component/Resources/MiniaturesDiapositives.xaml"/>
+                <ResourceDictionary Source="/PresentationApp.UI;component/Resources/RubanStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource CouleurFond}">
+        <DockPanel>
+
+            <!-- En-tête : titre, nombre de diapositives et bouton « + » -->
+            <DockPanel DockPanel.Dock="Top" Margin="12,8,6,4">
+                <Button DockPanel.Dock="Right" Style="{StaticResource BoutonIcone}" Content="&#xE710;"
+                        Foreground="{StaticResource CouleurAccent}" Command="{Binding NouvelleCommand}"
+                        ToolTip="Nouvelle diapositive (Ctrl+M)" AutomationProperties.Name="Nouvelle diapositive"/>
+                <TextBlock Style="{StaticResource TitrePanneau}" VerticalAlignment="Center"
+                           ToolTip="Glisser une miniature pour la déplacer, clic droit pour plus d'actions">
+                    <Run Text="Diapositives"/>
+                    <Run Text="{Binding Slides.Count, Mode=OneWay}" FontWeight="Normal"
+                         Foreground="{StaticResource CouleurTexteSecondaire}"/>
+                </TextBlock>
+            </DockPanel>
+
+            <ListBox x:Name="lstDiapositives"
+                     ItemsSource="{Binding Slides}"
+                     SelectedItem="{Binding SelectedSlide, Mode=TwoWay}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Padding="0,0,4,8"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ItemTemplate="{StaticResource ModeleMiniature}">
+
+                <!-- Menu du clic droit -->
+                <ListBox.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Nouvelle diapositive" InputGestureText="Ctrl+M"
+                                  Command="{Binding NouvelleCommand}"/>
+                        <MenuItem Header="Dupliquer" Command="{Binding DupliquerCommand}"/>
+                        <MenuItem Header="Supprimer" Command="{Binding SupprimerCommand}"/>
+                        <Separator/>
+                        <MenuItem Header="Monter" Command="{Binding MonterCommand}"/>
+                        <MenuItem Header="Descendre" Command="{Binding DescendreCommand}"/>
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+
+                <!-- Une ligne : le numéro à gauche, la miniature à droite (cadre violet si sélectionnée) -->
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Grid Margin="0,3" Background="Transparent">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="30"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel VerticalAlignment="Top" Margin="0,2,4,0">
+                                            <TextBlock x:Name="numero" HorizontalAlignment="Right" FontSize="12"
+                                                       Foreground="{StaticResource CouleurTexteSecondaire}">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource NumeroDiapositive}">
+                                                        <Binding/>
+                                                        <Binding RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <!-- Petite étoile : la diapositive a une transition -->
+                                            <TextBlock x:Name="iconeTransition" Text="&#xE735;" FontSize="9" Margin="0,4,0,0"
+                                                       FontFamily="{StaticResource PoliceIcones}" HorizontalAlignment="Right"
+                                                       Foreground="{StaticResource CouleurTexteSecondaire}"
+                                                       ToolTip="Cette diapositive a une transition"/>
+                                        </StackPanel>
+
+                                        <Border x:Name="cadre" Grid.Column="1" BorderThickness="2" CornerRadius="3"
+                                                BorderBrush="Transparent" Padding="1">
+                                            <ContentPresenter/>
+                                        </Border>
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Transition.Type}" Value="None">
+                                            <Setter TargetName="iconeTransition" Property="Visibility" Value="Hidden"/>
+                                        </DataTrigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="cadre" Property="BorderBrush" Value="#C9B5E6"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="cadre" Property="BorderBrush" Value="{StaticResource CouleurAccent}"/>
+                                            <Setter TargetName="numero" Property="Foreground" Value="{StaticResource CouleurAccent}"/>
+                                            <Setter TargetName="numero" Property="FontWeight" Value="Bold"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+
+            </ListBox>
+        </DockPanel>
+    </Border>
+</UserControl>

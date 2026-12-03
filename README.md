@@ -5,11 +5,12 @@ Application de présentation de type PowerPoint, développée en C# (.NET 10, WP
 ## Fonctionnalités
 
 - Diapositives : ajouter, supprimer, dupliquer, réordonner
-- Éléments : textes, formes, images (position, taille, rotation, couleurs, polices)
+- Éléments : textes, formes, images, tableaux, graphiques (position, taille, rotation, couleurs, polices)
 - Annuler / Refaire (Undo/Redo) sur toutes les actions d'édition
 - Sauvegarde et ouverture de présentations au format JSON, sauvegarde de secours
 - Thèmes et modèles de diapositives
-- Export PDF et images, mode présentation plein écran avec transitions (en cours)
+- Export PDF et images PNG, fichiers récents
+- Mode présentation plein écran avec transitions et animations
 
 ## Technologie
 
@@ -37,6 +38,35 @@ Prérequis : Visual Studio avec la charge de travail « Développement .NET Desk
     dotnet build
     dotnet test
     dotnet run --project src/PresentationApp.UI
+
+## L'interface (Étudiant 3)
+
+La fenêtre principale ne fait qu'assembler des panneaux indépendants (motif MVVM) :
+
+| Zone | Fichier | Rôle |
+| ---- | ------- | ---- |
+| Barre de titre | `MainWindow.xaml` | accès rapide : enregistrer, annuler, refaire, diaporama ; point cuivre = modifications non enregistrées |
+| Ruban | `Views/ToolbarView.xaml` | onglets Fichier, Accueil, Insertion, Création, Transitions, Animations, Diaporama |
+| Miniatures | `Views/SlidePanelView.xaml` | numéros, glisser-déposer, clic droit |
+| Diapositive | `Canvas/SlideCanvas.cs` (Étudiant 2) | édition à la souris |
+| Propriétés | `Views/PropertiesPanelView.xaml` | sections repliables ; format de la diapositive quand rien n'est sélectionné ; calques |
+| Trieuse | `Views/TrieuseView.xaml` | toutes les diapositives en grille |
+
+Les couleurs et les styles communs (palette violette, boutons, pastilles) sont dans
+`Resources/RubanStyles.xaml` : on change une couleur à un seul endroit.
+
+### Raccourcis clavier
+
+| Touches | Action |
+| ------- | ------ |
+| Ctrl+N / Ctrl+O / Ctrl+S / Ctrl+Maj+S | nouveau, ouvrir, enregistrer, enregistrer sous |
+| Ctrl+Z / Ctrl+Y | annuler, refaire |
+| Ctrl+C / Ctrl+X / Ctrl+V / Suppr | copier, couper, coller, supprimer l'élément |
+| Ctrl+M | nouvelle diapositive |
+| F5 / Maj+F5 | diaporama depuis le début / depuis la diapositive actuelle |
+| Ctrl+F1 | replier ou déplier le ruban |
+| Ctrl + molette | zoom sur la diapositive |
+| Double-clic sur un graphique | modifier ses données |
 
 ## L'équipe
 
