@@ -143,7 +143,7 @@
 
         <!-- ZONE DE TRAVAIL -->
         <!-- Les deux panneaux se redimensionnent avec les séparateurs et peuvent être masqués (barre d'état) -->
-        <Grid Grid.Row="2">
+        <Grid x:Name="zoneEdition" Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="colonneMiniatures" Width="220" MinWidth="150" MaxWidth="380"/>
                 <ColumnDefinition Width="Auto"/>
@@ -176,6 +176,9 @@
             <views:PropertiesPanelView x:Name="panneauProprietes" Grid.Column="4"/>
         </Grid>
 
+        <!-- TRIEUSE : remplace la zone d'édition quand on l'affiche (barre d'état) -->
+        <views:TrieuseView x:Name="trieuse" Grid.Row="2" Visibility="Collapsed"/>
+
         <!-- BARRE D'ÉTAT -->
         <Border Grid.Row="3" Background="White" BorderBrush="{StaticResource CouleurBordure}" BorderThickness="0,1,0,0">
             <DockPanel Margin="12,0" LastChildFill="False">
@@ -183,6 +186,16 @@
                            VerticalAlignment="Center" Text="Diapositive 1 sur 1"/>
 
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Trieuse : toutes les diapositives en grille -->
+                    <ToggleButton x:Name="btnTrieuse" Height="22" Padding="6,0" Margin="0,0,2,0"
+                                  Checked="Trieuse_Change" Unchecked="Trieuse_Change"
+                                  ToolTip="Trieuse de diapositives : toutes les diapositives en grille">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xF0E2;" FontFamily="{StaticResource PoliceIcones}" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBlock Text="Trieuse" FontSize="11" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ToggleButton>
+
                     <!-- Afficher / masquer les panneaux pour agrandir la diapositive -->
                     <ToggleButton x:Name="btnMiniatures" IsChecked="True" Height="22" Padding="6,0" Margin="0,0,2,0"
                                   Checked="AffichagePanneaux_Change" Unchecked="AffichagePanneaux_Change"

@@ -12,6 +12,32 @@
     <conv:SlideNumberConverter x:Key="NumeroDiapositive"/>
     <conv:ChartVisualConverter x:Key="GraphiqueVersVisuel"/>
 
+    <!-- MINIATURE D'UNE DIAPOSITIVE (panneau de gauche et trieuse) -->
+    <DataTemplate x:Key="ModeleMiniature">
+        <!-- Une diapositive fait 960 x 540 : la Viewbox la réduit à la largeur du panneau -->
+        <Border Background="White" BorderBrush="#E3DDEB" BorderThickness="1">
+            <Viewbox Stretch="Uniform">
+                <Canvas Width="960" Height="540" ClipToBounds="True"
+                        Background="{Binding BackgroundColor, FallbackValue=White}">
+                    <ItemsControl ItemsSource="{Binding Elements}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <Canvas/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                                <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                                <Setter Property="Panel.ZIndex" Value="{Binding ZIndex}"/>
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
+                    </ItemsControl>
+                </Canvas>
+            </Viewbox>
+        </Border>
+    </DataTemplate>
+
     <!-- TEXTE -->
     <DataTemplate DataType="{x:Type models:TextElement}">
         <TextBlock Text="{Binding Text}"

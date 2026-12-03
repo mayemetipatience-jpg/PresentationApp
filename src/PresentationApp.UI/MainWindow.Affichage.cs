@@ -74,4 +74,21 @@ public partial class MainWindow
         ChangerZoom(ZoomActuel + (e.Delta > 0 ? PasZoom : -PasZoom));
         e.Handled = true;
     }
+
+    // ---------- Trieuse de diapositives ----------
+
+    private void Trieuse_Change(object sender, RoutedEventArgs e)
+    {
+        bool trieuseVisible = btnTrieuse.IsChecked == true;
+
+        if (trieuseVisible)
+            trieuse.Rafraichir();   // miniatures à jour
+
+        trieuse.Visibility = trieuseVisible ? Visibility.Visible : Visibility.Collapsed;
+        zoneEdition.Visibility = trieuseVisible ? Visibility.Collapsed : Visibility.Visible;
+
+        // Les boutons des panneaux et du zoom ne concernent que la zone d'édition
+        btnMiniatures.IsEnabled = !trieuseVisible;
+        btnProprietes.IsEnabled = !trieuseVisible;
+    }
 }

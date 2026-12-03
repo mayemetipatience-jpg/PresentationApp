@@ -46,6 +46,8 @@ public partial class MainWindow : Window
 
         // Chaque panneau reçoit son ViewModel
         panneauDiapositives.DataContext = _diapositives;
+        trieuse.DataContext = _diapositives;
+        trieuse.ModificationDemandee += () => btnTrieuse.IsChecked = false;
         panneauProprietes.DataContext = _proprietes;
         ruban.DataContext = _proprietes;
         ruban.DefinirEffets(_effets);

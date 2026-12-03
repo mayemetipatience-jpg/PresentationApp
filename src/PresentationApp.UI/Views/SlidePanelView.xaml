@@ -36,13 +36,8 @@
                      Background="Transparent"
                      BorderThickness="0"
                      Padding="0,0,4,8"
-                     AllowDrop="True"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     PreviewMouseLeftButtonDown="Liste_PreviewMouseLeftButtonDown"
-                     PreviewMouseMove="Liste_PreviewMouseMove"
-                     PreviewMouseRightButtonDown="Liste_PreviewMouseRightButtonDown"
-                     DragOver="Liste_DragOver"
-                     Drop="Liste_Drop">
+                     ItemTemplate="{StaticResource ModeleMiniature}">
 
                 <!-- Menu du clic droit -->
                 <ListBox.ContextMenu>
@@ -111,32 +106,6 @@
                     </Style>
                 </ListBox.ItemContainerStyle>
 
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <!-- Une diapositive fait 960 x 540 : la Viewbox la réduit à la largeur du panneau -->
-                        <Border Background="White" BorderBrush="{StaticResource CouleurBordure}" BorderThickness="1">
-                            <Viewbox Stretch="Uniform">
-                                <Canvas Width="960" Height="540" ClipToBounds="True"
-                                        Background="{Binding BackgroundColor, FallbackValue=White}">
-                                    <ItemsControl ItemsSource="{Binding Elements}">
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <Canvas/>
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-                                        <ItemsControl.ItemContainerStyle>
-                                            <Style TargetType="ContentPresenter">
-                                                <Setter Property="Canvas.Left" Value="{Binding X}"/>
-                                                <Setter Property="Canvas.Top" Value="{Binding Y}"/>
-                                                <Setter Property="Panel.ZIndex" Value="{Binding ZIndex}"/>
-                                            </Style>
-                                        </ItemsControl.ItemContainerStyle>
-                                    </ItemsControl>
-                                </Canvas>
-                            </Viewbox>
-                        </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
             </ListBox>
         </DockPanel>
     </Border>
