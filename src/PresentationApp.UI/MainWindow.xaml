@@ -10,11 +10,69 @@
         MinWidth="1000"
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized"
-        Background="#F5F2F8">
+        Background="#F5F2F8"
+        StateChanged="MainWindow_StateChanged">
+
+    <!-- La barre violette remplace la barre de titre de Windows (une seule barre au lieu de deux).
+         CaptionHeight : hauteur où l'on peut saisir la fenêtre pour la déplacer. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="34" ResizeBorderThickness="6" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
 
     <!-- Styles et couleurs communs : ils s'appliquent aussi à tous les panneaux de la fenêtre -->
     <Window.Resources>
-        <ResourceDictionary Source="/PresentationApp.UI;component/Resources/RubanStyles.xaml"/>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/PresentationApp.UI;component/Resources/RubanStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Bouton de la barre de titre : icône blanche, cliquable malgré WindowChrome -->
+            <Style x:Key="BoutonBarreTitre" TargetType="Button">
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontFamily" Value="{StaticResource PoliceIcones}"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Width" Value="40"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="fond" Background="Transparent">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="fond" Property="Background" Value="#33FFFFFF"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Bouton « Fermer » : fond rouge au survol, comme Windows -->
+            <Style x:Key="BoutonFermer" TargetType="Button" BasedOn="{StaticResource BoutonBarreTitre}">
+                <Setter Property="Width" Value="46"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="fond" Background="Transparent">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="fond" Property="Background" Value="#E81123"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
     </Window.Resources>
 
     <!-- MainWindow ne fait qu'assembler les panneaux :
@@ -23,25 +81,61 @@
            - SlideCanvas         : la diapositive en cours d'édition (au centre, Étudiant 2)
            - PropertiesPanelView : les propriétés de l'élément (à droite) -->
 
-    <Grid>
+    <Grid x:Name="grilleFenetre">
         <Grid.RowDefinitions>
-            <RowDefinition Height="42"/>
+            <RowDefinition Height="34"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="28"/>
         </Grid.RowDefinitions>
 
-        <!-- BARRE DE TITRE -->
+        <!-- BARRE DE TITRE : accès rapide à gauche, nom du fichier au centre, boutons de la fenêtre à droite -->
         <Border Grid.Row="0" Background="{StaticResource CouleurPrincipale}">
-            <StackPanel Orientation="Horizontal" Margin="12,0">
-                <Border Width="30" Height="30" Background="{StaticResource CouleurAccent}" CornerRadius="7"
-                        VerticalAlignment="Center" Margin="3,0,12,0">
-                    <TextBlock Text="P" Foreground="White" FontSize="20" FontWeight="Bold"
-                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                </Border>
-                <TextBlock x:Name="txtTitre" Text="Mini PowerPoint | Présentation sans titre"
-                           Foreground="White" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
-            </StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="22" Height="22" Background="{StaticResource CouleurAccent}" CornerRadius="5"
+                            VerticalAlignment="Center" Margin="10,0,8,0">
+                        <TextBlock Text="P" Foreground="White" FontSize="14" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Button Style="{StaticResource BoutonBarreTitre}" Content="&#xE74E;" Width="34"
+                            ToolTip="Enregistrer (Ctrl+S)" AutomationProperties.Name="Enregistrer (accès rapide)"
+                            Click="AccesRapideEnregistrer_Click"/>
+                    <Button x:Name="btnAnnulerRapide" Style="{StaticResource BoutonBarreTitre}" Content="&#xE7A7;" Width="34"
+                            ToolTip="Annuler (Ctrl+Z)" AutomationProperties.Name="Annuler"/>
+                    <Button x:Name="btnRefaireRapide" Style="{StaticResource BoutonBarreTitre}" Content="&#xE7A6;" Width="34"
+                            ToolTip="Refaire (Ctrl+Y)" AutomationProperties.Name="Refaire"/>
+                    <Border Width="1" Margin="6,9" Background="#55FFFFFF"/>
+                    <Button Style="{StaticResource BoutonBarreTitre}" Content="&#xE768;" Width="34"
+                            ToolTip="Diaporama depuis le début (F5)" AutomationProperties.Name="Lancer le diaporama"
+                            Click="AccesRapideDiaporama_Click"/>
+                </StackPanel>
+
+                <!-- Nom de la présentation ; le point cuivre signale des modifications non enregistrées -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock x:Name="txtTitre" Text="Présentation sans titre" Foreground="White"
+                               FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Text="  —  Mini PowerPoint" Foreground="#C9B8E2" FontSize="13" VerticalAlignment="Center"/>
+                    <Border x:Name="pointModifie" Width="8" Height="8" CornerRadius="4" Margin="10,0,0,0"
+                            Background="{StaticResource CouleurCuivre}" VerticalAlignment="Center" Visibility="Collapsed"
+                            ToolTip="Modifications non enregistrées"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Style="{StaticResource BoutonBarreTitre}" Content="&#xE921;" Width="46" FontSize="10"
+                            ToolTip="Réduire" AutomationProperties.Name="Réduire" Click="Reduire_Click"/>
+                    <Button x:Name="btnAgrandir" Style="{StaticResource BoutonBarreTitre}" Content="&#xE923;" Width="46" FontSize="10"
+                            ToolTip="Agrandir / Restaurer" AutomationProperties.Name="Agrandir" Click="Agrandir_Click"/>
+                    <Button Style="{StaticResource BoutonFermer}" Content="&#xE8BB;" FontSize="10"
+                            ToolTip="Fermer" AutomationProperties.Name="Fermer" Click="Fermer_Click"/>
+                </StackPanel>
+            </Grid>
         </Border>
 
         <!-- RUBAN -->

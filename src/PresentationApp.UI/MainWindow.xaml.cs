@@ -77,6 +77,9 @@ public partial class MainWindow : Window
         _vm.History.Changed += History_Changed;
 
         BrancherDoubleClicGraphique();
+        btnAnnulerRapide.Command = _vm.UndoCommand;
+        btnRefaireRapide.Command = _vm.RedoCommand;
+        MainWindow_StateChanged(this, EventArgs.Empty);
         PreviewKeyDown += MainWindow_PreviewKeyDown;
         Closing += MainWindow_Closing;
 
@@ -152,7 +155,8 @@ public partial class MainWindow : Window
             : Path.GetFileNameWithoutExtension(_vm.CheminFichier);
 
         string etoile = _modifie ? " *" : string.Empty;
-        txtTitre.Text = $"Mini PowerPoint | {nom}{etoile}";
+        txtTitre.Text = nom;
+        pointModifie.Visibility = _modifie ? Visibility.Visible : Visibility.Collapsed;
         Title = $"{nom}{etoile} - Mini PowerPoint";
     }
 
@@ -681,4 +685,31 @@ public partial class MainWindow : Window
 
     private void Erreur(string message)
         => MessageBox.Show(this, message, "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+
+    // =====================================================
+    // BARRE DE TITRE (accès rapide et boutons de la fenêtre)
+    // =====================================================
+
+    private void AccesRapideEnregistrer_Click(object sender, RoutedEventArgs e) => Enregistrer(demanderChemin: false);
+
+    private void AccesRapideDiaporama_Click(object sender, RoutedEventArgs e) => DemarrerDiaporama(depuisSelection: false);
+
+    private void Reduire_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void Agrandir_Click(object sender, RoutedEventArgs e)
+        => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    private void Fermer_Click(object sender, RoutedEventArgs e) => Close();
+
+    // Agrandie, une fenêtre sans barre Windows dépasse un peu de l'écran :
+    // on décale le contenu de l'épaisseur du bord pour ne rien couper.
+    private void MainWindow_StateChanged(object? sender, EventArgs e)
+    {
+        bool agrandie = WindowState == WindowState.Maximized;
+        Thickness bord = SystemParameters.WindowResizeBorderThickness;
+        grilleFenetre.Margin = agrandie
+            ? new Thickness(bord.Left + 4, bord.Top + 4, bord.Right + 4, bord.Bottom + 4)
+            : new Thickness(0);
+        btnAgrandir.Content = agrandie ? "\uE923" : "\uE922";
+    }
 }
