@@ -213,6 +213,8 @@ public partial class MainWindow : Window
             case ActionRuban.Image: InsererImage(); break;
             case ActionRuban.Graphique: InsererGraphique(); break;
 
+            case ActionRuban.AssistantStructure: OuvrirAssistantStructure(); break;
+
             case ActionRuban.InsererTableau: InsererTableau(); break;
             case ActionRuban.AjouterLigne: ModifierTableau("Ajouter une ligne", t => t.AjouterLigne()); break;
             case ActionRuban.SupprimerLigne: ModifierTableau("Supprimer une ligne", t => t.SupprimerLigne()); break;
