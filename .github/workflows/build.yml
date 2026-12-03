@@ -1,0 +1,33 @@
+name: CI
+
+# Compile la solution et lance les tests à chaque push et chaque Pull Request
+# vers main. La CI doit être verte avant de fusionner une PR.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Compiler et tester
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer le SDK .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restaurer les dépendances
+        run: dotnet restore PresentationApp.sln
+
+      - name: Compiler la solution
+        run: dotnet build PresentationApp.sln --no-restore --configuration Release
+
+      - name: Lancer les tests
+        run: dotnet test PresentationApp.sln --no-build --configuration Release --logger "console;verbosity=normal"

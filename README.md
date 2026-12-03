@@ -1,5 +1,7 @@
 # PresentationApp
 
+[![CI](https://github.com/mayemetipatience-jpg/PresentationApp/actions/workflows/build.yml/badge.svg)](https://github.com/mayemetipatience-jpg/PresentationApp/actions/workflows/build.yml)
+
 Application de présentation de type PowerPoint, développée en C# (.NET 10, WPF) par une équipe de 5 étudiants.
 
 ## Fonctionnalités
@@ -10,7 +12,9 @@ Application de présentation de type PowerPoint, développée en C# (.NET 10, WP
 - Sauvegarde et ouverture de présentations au format JSON, sauvegarde de secours
 - Thèmes et modèles de diapositives
 - Export PDF et images PNG, fichiers récents
-- Mode présentation plein écran avec transitions et animations
+- Mode présentation plein écran avec transitions et animations, mode présentateur
+  (minuterie, diapositive suivante, pointeur laser)
+- Assistant de structure : un plan en texte devient des diapositives
 
 ## Technologie
 
@@ -64,9 +68,37 @@ Les couleurs et les styles communs (palette violette, boutons, pastilles) sont d
 | Ctrl+C / Ctrl+X / Ctrl+V / Suppr | copier, couper, coller, supprimer l'élément |
 | Ctrl+M | nouvelle diapositive |
 | F5 / Maj+F5 | diaporama depuis le début / depuis la diapositive actuelle |
+| Home / Fin (diaporama) | première / dernière diapositive |
+| P / L / T / R (diaporama) | mode présentateur, pointeur laser, pause, minuterie à zéro |
 | Ctrl+F1 | replier ou déplier le ruban |
 | Ctrl + molette | zoom sur la diapositive |
 | Double-clic sur un graphique | modifier ses données |
+
+## Le diaporama (Étudiant 5)
+
+`F5` ouvre `Views/PresentationWindow.xaml` : plein écran, navigation au clavier
+et à la souris, transitions et animations réglées dans le ruban.
+
+- `P` : mode présentateur (minuterie, numéro de diapositive, aperçu de la suivante)
+- `T` : pause ou reprise de la minuterie ; `R` : remise à zéro
+- `L` : pointeur laser qui suit la souris
+- `Échap` : quitter
+
+## Assistant de structure (Étudiant 5)
+
+Dans l'onglet **Création**, le bouton « Assistant de structure » transforme un
+plan en texte en diapositives : une ligne ordinaire = un titre, une ligne qui
+commence par `-`, `*` ou `•` = un point. Les diapositives sont ajoutées après la
+sélection et `Ctrl+Z` les retire.
+
+## Documentation et intégration continue
+
+- [Mode présentation](docs/mode-presentation.md)
+- [Assistant de structure](docs/assistant-structure.md)
+- [Conventions de l'équipe](docs/conventions.md)
+
+Le workflow `.github/workflows/build.yml` compile la solution et lance les tests
+à chaque `push` et chaque Pull Request vers `main`.
 
 ## L'équipe
 
