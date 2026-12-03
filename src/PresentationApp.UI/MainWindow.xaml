@@ -142,28 +142,37 @@
         <views:ToolbarView x:Name="ruban" Grid.Row="1"/>
 
         <!-- ZONE DE TRAVAIL -->
+        <!-- Les deux panneaux se redimensionnent avec les séparateurs et peuvent être masqués (barre d'état) -->
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="220"/>
+                <ColumnDefinition x:Name="colonneMiniatures" Width="220" MinWidth="150" MaxWidth="380"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="270"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition x:Name="colonneProprietes" Width="270" MinWidth="230" MaxWidth="440"/>
             </Grid.ColumnDefinitions>
 
             <views:SlidePanelView x:Name="panneauDiapositives" Grid.Column="0"/>
+            <GridSplitter x:Name="separateurGauche" Grid.Column="1" Style="{StaticResource Separateur}"/>
 
             <!-- Diapositive au centre. En mode « Ajuster », elle prend toute la place disponible. -->
-            <ScrollViewer x:Name="zoneDiapositive" Grid.Column="1" Background="{StaticResource CouleurZoneTravail}"
+            <ScrollViewer x:Name="zoneDiapositive" Grid.Column="2" Background="{StaticResource CouleurZoneTravail}"
                           HorizontalScrollBarVisibility="Disabled"
                           VerticalScrollBarVisibility="Disabled">
                 <Viewbox x:Name="vueDiapositive" Stretch="Uniform" Margin="25">
                     <Border Background="White" Width="960" Height="540"
                             BorderBrush="{StaticResource CouleurBordure}" BorderThickness="1">
+                        <!-- Légère ombre : la diapositive ressort comme une feuille posée sur la table -->
+                        <Border.Effect>
+                            <DropShadowEffect Color="#3A1F63" BlurRadius="18" ShadowDepth="2" Opacity="0.18"/>
+                        </Border.Effect>
                         <canvas:SlideCanvas x:Name="slideCanvas"/>
                     </Border>
                 </Viewbox>
             </ScrollViewer>
 
-            <views:PropertiesPanelView x:Name="panneauProprietes" Grid.Column="2"/>
+            <GridSplitter x:Name="separateurDroit" Grid.Column="3" Style="{StaticResource Separateur}"/>
+            <views:PropertiesPanelView x:Name="panneauProprietes" Grid.Column="4"/>
         </Grid>
 
         <!-- BARRE D'ÉTAT -->
@@ -173,6 +182,24 @@
                            VerticalAlignment="Center" Text="Diapositive 1 sur 1"/>
 
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Afficher / masquer les panneaux pour agrandir la diapositive -->
+                    <ToggleButton x:Name="btnMiniatures" IsChecked="True" Height="22" Padding="6,0" Margin="0,0,2,0"
+                                  Checked="AffichagePanneaux_Change" Unchecked="AffichagePanneaux_Change"
+                                  ToolTip="Afficher ou masquer les miniatures">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8A9;" FontFamily="{StaticResource PoliceIcones}" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBlock Text="Miniatures" FontSize="11" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ToggleButton>
+                    <ToggleButton x:Name="btnProprietes" IsChecked="True" Height="22" Padding="6,0" Margin="0,0,10,0"
+                                  Checked="AffichagePanneaux_Change" Unchecked="AffichagePanneaux_Change"
+                                  ToolTip="Afficher ou masquer le panneau de propriétés">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE713;" FontFamily="{StaticResource PoliceIcones}" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBlock Text="Propriétés" FontSize="11" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ToggleButton>
+                    <Border Width="1" Height="14" Background="{StaticResource CouleurBordure}" Margin="0,0,10,0"/>
                     <TextBlock Text="Zoom" FontSize="11" Foreground="{StaticResource CouleurTexteSecondaire}" VerticalAlignment="Center"/>
                     <Slider x:Name="sliderZoom" Width="110" Minimum="25" Maximum="200" Value="100"
                             Margin="8,0" VerticalAlignment="Center" IsSnapToTickEnabled="True"
