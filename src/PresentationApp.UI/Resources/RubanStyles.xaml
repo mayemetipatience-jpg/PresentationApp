@@ -104,6 +104,8 @@
 
     <!-- Grand bouton du ruban : icône au-dessus, libellé en dessous (comme PowerPoint) -->
     <Style x:Key="BoutonRubanGrand" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <!-- Nom lu par les lecteurs d'écran : le libellé du bouton -->
+        <Setter Property="AutomationProperties.Name" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
         <Setter Property="MinWidth" Value="54"/>
         <Setter Property="Padding" Value="6,4"/>
         <Setter Property="VerticalAlignment" Value="Stretch"/>
@@ -124,6 +126,8 @@
 
     <!-- Petit bouton du ruban : icône à gauche du libellé -->
     <Style x:Key="BoutonRubanPetit" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <!-- Nom lu par les lecteurs d'écran : le libellé du bouton -->
+        <Setter Property="AutomationProperties.Name" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Padding" Value="5,3,8,3"/>
         <Setter Property="ContentTemplate">

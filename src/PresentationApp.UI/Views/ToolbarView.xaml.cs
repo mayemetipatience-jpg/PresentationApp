@@ -11,7 +11,7 @@ namespace PresentationApp.UI.Views;
 // (boîtes de dialogue, presse-papiers, insertion à la souris, diaporama...).
 public enum ActionRuban
 {
-    Nouveau, Ouvrir, Enregistrer, EnregistrerSous,
+    Nouveau, Ouvrir, Enregistrer, EnregistrerSous, ExporterPdf, ExporterPng,
     Coller, Couper, Copier,
     NouvelleDiapositive, DupliquerDiapositive, SupprimerDiapositive,
     SupprimerElement,
@@ -31,6 +31,7 @@ public partial class ToolbarView : UserControl
     public event Action<ShapeType>? FormeDemandee;
     public event Action<string>? ThemeDemande;
     public event Action<string>? FondDemande;
+    public event Action<string>? RecentDemande;
 
     public ToolbarView()
     {
@@ -74,6 +75,20 @@ public partial class ToolbarView : UserControl
         _majTheme = true;
         galerieThemes.SelectedItem = galerieThemes.Items.OfType<PresentationTheme>().FirstOrDefault(t => t.Name == nom);
         _majTheme = false;
+    }
+
+    // Affiche les dernières présentations dans l'onglet Fichier
+    public void AfficherRecents(IEnumerable<string> chemins)
+    {
+        var recents = chemins.Select(c => new { Nom = System.IO.Path.GetFileNameWithoutExtension(c), Chemin = c }).ToList();
+        listeRecents.ItemsSource = recents;
+        txtAucunRecent.Visibility = recents.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void Recent_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string chemin })
+            RecentDemande?.Invoke(chemin);
     }
 
     // Tous les boutons d'action passent ici : leur Tag contient le nom de l'action

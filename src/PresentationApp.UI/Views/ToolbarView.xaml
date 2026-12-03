@@ -41,7 +41,7 @@
                     </DockPanel>
                     <Border x:Name="bande" Height="92" Padding="6,4,6,3"
                             BorderBrush="{StaticResource CouleurBordure}" BorderThickness="0,1,0,1">
-                        <ContentPresenter ContentSource="SelectedContent"/>
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
                     </Border>
                 </DockPanel>
             </ControlTemplate>
@@ -67,6 +67,45 @@
                                 Content="Enregistrer sous" Tag="EnregistrerSous" Click="Action_Click"
                                 ToolTip="Enregistrer sous un autre nom (Ctrl+Maj+S)"/>
                     </StackPanel>
+                </DockPanel>
+
+                <Border Style="{StaticResource SeparateurGroupe}"/>
+
+                <DockPanel Style="{StaticResource Groupe}">
+                    <TextBlock DockPanel.Dock="Bottom" Text="Exporter" Style="{StaticResource TitreGroupe}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource BoutonRubanGrand}" views:Icone.Glyphe="&#xE8E5;"
+                                Content="PDF" Tag="ExporterPdf" Click="Action_Click"
+                                ToolTip="Un fichier PDF, une page par diapositive (le texte des diapositives)"/>
+                        <Button Style="{StaticResource BoutonRubanGrand}" views:Icone.Glyphe="&#xE91B;"
+                                Content="Images PNG" Tag="ExporterPng" Click="Action_Click"
+                                ToolTip="Une image PNG par diapositive, dans le dossier de votre choix"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <Border Style="{StaticResource SeparateurGroupe}"/>
+
+                <!-- Dernières présentations : un clic pour les rouvrir -->
+                <DockPanel Style="{StaticResource Groupe}">
+                    <TextBlock DockPanel.Dock="Bottom" Text="Récents" Style="{StaticResource TitreGroupe}"/>
+                    <Grid VerticalAlignment="Center">
+                        <TextBlock x:Name="txtAucunRecent" Text="Les présentations ouvertes ou enregistrées apparaîtront ici."
+                                   Style="{StaticResource Aide}" Width="220"/>
+                        <ItemsControl x:Name="listeRecents" MaxWidth="560">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="3" Columns="2"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource BoutonRubanPetit}" views:Icone.Glyphe="&#xE8A5;"
+                                            Content="{Binding Nom}" ToolTip="{Binding Chemin}" Tag="{Binding Chemin}"
+                                            Width="270" Click="Recent_Click"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
                 </DockPanel>
             </StackPanel>
         </TabItem>

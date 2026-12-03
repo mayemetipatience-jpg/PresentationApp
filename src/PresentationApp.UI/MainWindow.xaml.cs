@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private readonly PropertiesViewModel _proprietes;
     private readonly EffetsViewModel _effets;
 
+    private readonly FichiersRecents _recents = new();
     private SlideElement? _elementCopie;   // presse-papiers interne
     private bool _modifie;                 // modifications non enregistrées ?
 
@@ -55,6 +56,8 @@ public partial class MainWindow : Window
         ruban.FormeDemandee += AjouterForme;
         ruban.ThemeDemande += AppliquerTheme;
         ruban.FondDemande += ChangerCouleurFond;
+        ruban.RecentDemande += chemin => Ouvrir(chemin);
+        ruban.AfficherRecents(_recents.Chemins);
 
         // Réglages faits hors historique (animations, transitions, verrouillage)
         _effets.Modifie += MarquerModifie;
@@ -171,6 +174,8 @@ public partial class MainWindow : Window
             case ActionRuban.Ouvrir: Ouvrir(); break;
             case ActionRuban.Enregistrer: Enregistrer(demanderChemin: false); break;
             case ActionRuban.EnregistrerSous: Enregistrer(demanderChemin: true); break;
+            case ActionRuban.ExporterPdf: ExporterPdf(); break;
+            case ActionRuban.ExporterPng: ExporterPng(); break;
 
             case ActionRuban.Copier: Copier(); break;
             case ActionRuban.Couper: Couper(); break;
@@ -469,19 +474,31 @@ public partial class MainWindow : Window
         new MainWindow().Show();
     }
 
-    private void Ouvrir()
+    // Sans chemin : on demande le fichier. Avec un chemin : fichier récent de l'onglet Fichier.
+    private void Ouvrir(string? chemin = null)
     {
         if (!ConfirmerAbandonModifications())
             return;
 
-        var dialogue = new OpenFileDialog { Title = "Ouvrir une présentation", Filter = FiltreFichiers };
-        if (dialogue.ShowDialog(this) != true)
+        if (chemin == null)
+        {
+            var dialogue = new OpenFileDialog { Title = "Ouvrir une présentation", Filter = FiltreFichiers };
+            if (dialogue.ShowDialog(this) != true)
+                return;
+            chemin = dialogue.FileName;
+        }
+        else if (!File.Exists(chemin))
+        {
+            _recents.Retirer(chemin);
+            ruban.AfficherRecents(_recents.Chemins);
+            Erreur("Ce fichier n'existe plus : " + chemin);
             return;
+        }
 
         bool ouvert;
         try
         {
-            ouvert = _vm.Ouvrir(dialogue.FileName);
+            ouvert = _vm.Ouvrir(chemin);
         }
         catch (UnauthorizedAccessException)
         {
@@ -497,6 +514,7 @@ public partial class MainWindow : Window
 
         ruban.AfficherTheme(_vm.CurrentPresentation.ThemeName);
         _modifie = false;
+        RetenirFichierRecent(chemin);
         MettreAJourTitre();
         MettreAJourInfo();
     }
@@ -531,6 +549,7 @@ public partial class MainWindow : Window
         }
 
         _modifie = false;
+        RetenirFichierRecent(chemin);
         MettreAJourTitre();
         return true;
     }
