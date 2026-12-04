@@ -551,7 +551,7 @@
                 <DockPanel Style="{StaticResource Groupe}">
                     <TextBlock DockPanel.Dock="Bottom" Text="Pendant le diaporama" Style="{StaticResource TitreGroupe}"/>
                     <TextBlock VerticalAlignment="Center" Margin="6,0" LineHeight="18" Style="{StaticResource Aide}"
-                               Text="→ / Espace / Entrée / clic : diapositive suivante&#10;← / Retour arrière : diapositive précédente&#10;Échap : quitter le diaporama"/>
+                               Text="→ / Espace / Entrée / clic : diapositive suivante&#10;← / Retour arrière : diapositive précédente&#10;P : mode présentateur · L : pointeur laser · T : pause · R : minuterie à zéro&#10;Échap : quitter le diaporama"/>
                 </DockPanel>
             </StackPanel>
         </TabItem>
