@@ -16,6 +16,7 @@ public enum ActionRuban
     NouvelleDiapositive, DupliquerDiapositive, SupprimerDiapositive,
     SupprimerElement,
     ZoneTexte, Image, Graphique,
+    AssistantStructure,
     InsererTableau, AjouterLigne, SupprimerLigne, AjouterColonne, SupprimerColonne,
     PremierPlan, ArrierePlan, Avancer, Reculer, FondPartout,
     DiaporamaDebut, DiaporamaSelection

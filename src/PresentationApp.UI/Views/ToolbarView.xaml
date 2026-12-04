@@ -425,6 +425,16 @@
                                 ToolTip="Donner le fond de cette diapositive à toutes les diapositives"/>
                     </StackPanel>
                 </DockPanel>
+
+                <Border Style="{StaticResource SeparateurGroupe}"/>
+
+                <!-- Assistant de structure : un plan en texte devient des diapositives -->
+                <DockPanel Style="{StaticResource Groupe}">
+                    <TextBlock DockPanel.Dock="Bottom" Text="Structure" Style="{StaticResource TitreGroupe}"/>
+                    <Button Style="{StaticResource BoutonRubanGrand}" views:Icone.Glyphe="&#xE8FD;"
+                            Content="Assistant de structure" Tag="AssistantStructure" Click="Action_Click"
+                            ToolTip="Un plan en texte (une ligne = un titre) devient des diapositives"/>
+                </DockPanel>
             </StackPanel>
         </TabItem>
 
